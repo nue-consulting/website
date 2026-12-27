@@ -406,6 +406,60 @@
     });
   });
 
+
+  /* ---------- 動く見出し（トップ。data-motion の付いた所） ---------- */
+  // 動きは、JavaScript が動いて、「動きを減らす」設定でないときだけ始める。ボタンで止める・再開する。画面の外にあるときも止める
+  each(document.querySelectorAll("[data-motion]"), function (area) {
+    var button = area.querySelector(".motion-toggle");
+    var video = area.querySelector("video");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var stopped = false; // 見ている方がボタンで止めた
+    var hidden = false;  // 画面の外にある
+    if (!button) return;
+    var update = function () {
+      var off = reduce.matches;
+      var run = !off && !stopped && !hidden;
+      button.hidden = off;
+      area.classList.toggle("has-motion", !off);
+      area.classList.toggle("is-stopped", !run);
+      button.classList.toggle("is-stopped", stopped);
+      button.setAttribute("aria-label", stopped ? "動きを再開する" : "動きを止める");
+      if (!video) return;
+      if (run) {
+        if (!video.currentSrc && video.preload === "none") video.load();
+        var p = video.play();
+        // 端末が自動の再生を止めたとき（省電力など）は、止まった絵のまま、ボタンで始められるようにする
+        if (p && p.catch) p.catch(function (e) {
+          if (e && e.name === "NotAllowedError" && !stopped) { stopped = true; update(); }
+        });
+      } else {
+        video.pause();
+      }
+    };
+    button.addEventListener("click", function () {
+      stopped = !stopped;
+      update();
+    });
+    if (reduce.addEventListener) reduce.addEventListener("change", update);
+    if (video) video.addEventListener("playing", function () { area.classList.add("is-video-on"); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (list) {
+        hidden = !list[list.length - 1].isIntersecting;
+        update();
+      }).observe(area);
+    }
+    update();
+  });
+
+  /* ---------- キーボードで移った部品の上の端が、固定ヘッダーに隠れないようにする ----------
+     画面の中にもう見えている部品へ移るときは、ブラウザがページを動かさないことがあり、CSS の余白の指定だけでは足りない */
+  document.addEventListener("focusin", function (e) {
+    var bar = document.querySelector(".site-header");
+    if (!bar || bar.contains(e.target) || !e.target.matches(":focus-visible")) return;
+    var gap = e.target.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+    if (gap < 0) window.scrollBy(0, gap - 16);
+  });
+
   /* ---------- コピーライトの年 ---------- */
   each(document.querySelectorAll(".js-year"), function (el) {
     var y = new Date().getFullYear();

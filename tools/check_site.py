@@ -79,6 +79,17 @@ if ANALYTICS and not re.fullmatch(r"https://[a-z0-9.-]+(?::\d+)?", ANALYTICS):
     print(f"tools/site_config.json の analytics_pixel は計測のサービスの読み込み元（https://ホスト名）だけを書く。いま: {ANALYTICS}")
     sys.exit(1)
 
+# サイトの中に置いた動画（トップの見出しなど。音なし・止めるボタンつき）を使うか。使わないなら false（<video> は不合格になる）
+LOCAL_VIDEO = CONF.get("local_video", False) is True
+
+# 1つのサイトに、別々のサービスの紹介ページ（それぞれ1ページで完結し、ロゴ・ナビ・見出しがページごとに違うもの）を並べるときの、
+# そのページの一覧（例 ["keiri/", "saiyo/"]）。ここに書いたページは、ヘッダーがほかのページと同じかと、見出し帯の形を確かめない（あるかは確かめる）
+# 一覧の代わりに {"sample/": {"name": "別のサービス", "css": "assets/css/x.css", "js": "assets/js/x.js", "own_footer": true}} と書くと、
+# そのページだけ、サービスの名前（<title> の後ろと og:site_name）・CSS・JS・フッターを別にできる。CSS と JS は、そのページでも1つずつ
+_landing = CONF.get("landing_pages", [])
+LANDING = {k: (_landing[k] if isinstance(_landing, dict) else {}) for k in _landing}
+LANDING_PAGES = set(LANDING)
+
 if count_marks(SITE_NAME) or not SITE_NAME:
     problem("tools/site_config.json の site_name（会社名）を埋める", placeholder=True)
 if re.search(r"(^|\.)example\.(com|jp|co\.jp)$", HOST):
@@ -90,6 +101,8 @@ CSP_RE = re.compile(r'<meta http-equiv="Content-Security-Policy" content="([^"]*
 # 決まった形（ゆるめない）。変えてよいのは frame-src と form-action（地図・フォームを入れるとき）と、
 # script-src のハッシュ（ページ内スクリプトの中身を変えたとき）だけ
 CSP_FIXED = {"default-src": ["'none'"], "style-src": ["'self'"], "img-src": ["'self'", "data:"], "base-uri": ["'self'"]}
+if LOCAL_VIDEO:  # 動画の読み込み元は自サイトだけ
+    CSP_FIXED["media-src"] = ["'self'"]
 CSP_DIRECTIVES = set(CSP_FIXED) | {"script-src", "frame-src", "form-action"}
 ORIGIN_RE = re.compile(r"https://[a-z0-9.-]+(?::\d+)?(?:/[^\s;,']*)?")
 HASH_RE = re.compile(r"'sha256-[A-Za-z0-9+/]{43}='")
@@ -179,15 +192,16 @@ def normalize_shared(block, prefix):
 
 
 def page_path(r):
-    """ファイル（例 company/access/index.html）→ サイト内のパス（例 company/access/。ホームは ""）"""
-    return r if r == "404.html" else r[: -len("index.html")]
+    """ファイル（例 company/access/index.html）→ サイト内のパス（例 company/access/。ホームは ""）
+    旧サイトの URL を変えないために service.html のような名前のまま置いたページは、その名前がそのままパス"""
+    return r[: -len("index.html")] if posixpath.basename(r) == "index.html" else r
 
 
 def site_path(r, href):
     """ページ r に書かれたリンク href → サイト内のパス（ホームは ""）。404.html は <base href="/"> なのでルートから"""
     base = "" if r == "404.html" else posixpath.dirname(r)
     p = posixpath.normpath(posixpath.join(base, urllib.parse.unquote(html.unescape(href))))
-    return "" if p == "." else p + "/"
+    return "" if p == "." else p if p.endswith(".html") else p + "/"
 
 
 def names(paths):
@@ -374,15 +388,20 @@ for page in ALL_PAGES:
         continue
 
     # 必須要素。canonical と og:url はこのページ自身のURL（ページをコピーして作ったときの直し忘れ）
-    for need in ('<html lang="ja"', "<title>", '<meta charset="utf-8">', 'name="viewport"', "assets/css/style.css", "assets/js/main.js"):
+    lp = LANDING.get(me, {})
+    my_css, my_js = lp.get("css", "assets/css/style.css"), lp.get("js", "assets/js/main.js")
+    my_name, my_suffix = lp.get("name", SITE_NAME), " - " + lp["name"] if "name" in lp else TITLE_SUFFIX
+    if len(re.findall(r'<link rel="stylesheet"', s)) != 1:
+        problems.append(f"{r}: CSS は1ページに1つだけ読み込む（{my_css}）")
+    for need in ('<html lang="ja"', "<title>", '<meta charset="utf-8">', 'name="viewport"', my_css, my_js):
         if need not in s:
             problems.append(f"{r}: {need} がない")
     title = re.search(r"<title>(.*?)</title>", s, re.S)
-    if title and TITLE_SUFFIX and not html.unescape(title.group(1)).endswith(TITLE_SUFFIX):
-        problems.append(f"{r}: <title> は「ページ名{TITLE_SUFFIX}」の形にする（いま: {html.unescape(title.group(1))}）")
+    if title and my_suffix and not html.unescape(title.group(1)).endswith(my_suffix):
+        problems.append(f"{r}: <title> は「ページ名{my_suffix}」の形にする（いま: {html.unescape(title.group(1))}）")
     og_site = re.findall(r'<meta property="og:site_name" content="([^"]*)"', s)
-    if og_site and og_site != [SITE_NAME]:
-        problems.append(f"{r}: og:site_name は site_config.json の site_name（{SITE_NAME}）と同じにする（いま: {og_site[0]}）")
+    if og_site and og_site != [my_name]:
+        problems.append(f"{r}: og:site_name は site_config.json のサービスの名前（{my_name}）と同じにする（いま: {og_site[0]}）")
     if not is404:
         canon = [urllib.parse.unquote(u) for u in re.findall(r'<link rel="canonical" href="([^"]*)"', s)]
         og = [urllib.parse.unquote(u) for u in re.findall(r'<meta property="og:url" content="([^"]*)"', s)]
@@ -404,8 +423,8 @@ for page in ALL_PAGES:
         problems.append(f"{r}: セキュリティの指定（CSP）の <meta> は <base> と <script> より前（viewport の次）に置く")
     for attrs, code in re.findall(r"<script\b([^>]*)>(.*?)</script>", s, re.S):
         if re.search(r"\bsrc\s*=", attrs):
-            if not re.search(r"""\bsrc=["']([^"']*/)?assets/js/main\.js["']""", attrs):
-                problems.append(f"{r}: 読み込んでよいスクリプトは assets/js/main.js だけ: <script{attrs}>")
+            if not re.search(r"""\bsrc=["']([^"']*/)?""" + re.escape(my_js) + r"""["']""", attrs):
+                problems.append(f"{r}: 読み込んでよいスクリプトは {my_js} だけ: <script{attrs}>")
             continue
         if re.search(r"""type=["']application/ld\+json["']""", attrs):
             continue
@@ -420,7 +439,30 @@ for page in ALL_PAGES:
                             f"（古いハッシュは消す）: <script>{code[:50]}…")
     if re.search(r"<style\b", s):
         problems.append(f"{r}: <style> は使わない（CSP で止められる。style.css に書く）")
-    if re.search(r"<(video|audio|source|track|object|embed)\b", s):
+    # <picture> の中の <source>（画面幅で写真を替える）は画像なのでよい
+    media = re.sub(r"<picture\b.*?</picture>", "", s, flags=re.S)
+    if LOCAL_VIDEO:  # サイトの中の動画：音なし・自動では始めない（main.js が「動きを減らす」設定を見て始める）・止めるボタンつき
+        for attrs, inner in re.findall(r"<video\b([^>]*)>(.*?)</video>", media, re.S):
+            for need in ("muted", "playsinline"):
+                if not re.search(rf"\b{need}\b", attrs):
+                    problems.append(f"{r}: <video> に {need} がない")
+            if re.search(r"\bautoplay\b", attrs):
+                problems.append(f"{r}: <video> に autoplay を書かない（main.js が「動きを減らす」設定を確かめてから始める）")
+            if "data-motion" not in body or not re.search(r"""<button\b[^>]*class=["'][^"']*\bmotion-toggle\b""", body):
+                problems.append(f"{r}: 動画を止めるボタン（data-motion の中の button.motion-toggle）がない（WCAG 2.2.2）")
+            files = re.findall(r"""\bsrc=["']([^"']+)["']""", attrs + inner)
+            if not files:
+                problems.append(f"{r}: <video> の動画のファイルが書かれていない")
+            for f in files:
+                path = os.path.normpath(os.path.join(ROOT, os.path.dirname(r), f))
+                if re.match(r"[a-z]+:|//|/", f) or not f.endswith((".mp4", ".webm")):
+                    problems.append(f"{r}: 動画はサイトの中の .mp4 / .webm だけ（相対パスで書く）: {f}")
+                elif not os.path.isfile(path):
+                    problems.append(f"{r}: 動画のファイルがない: {f}")
+                elif os.path.getsize(path) > 5_000_000:
+                    problems.append(f"{r}: 動画が重い（5MB まで）: {f} {os.path.getsize(path) / 1e6:.1f}MB")
+        media = re.sub(r"<video\b.*?</video>", "", media, flags=re.S)
+    if re.search(r"<(video|audio|source|track|object|embed)\b", media):
         problems.append(f"{r}: 動画・音声・PDF などの埋め込み（<video> <audio> <object> <embed>）は CSP で止められる"
                         "（動画は YouTube などへのリンク、PDF は普通のリンクにする。埋め込む必要があればお客様に確認）")
     if re.search(r"""\son[a-z]+\s*=\s*["']""", body):
@@ -548,7 +590,7 @@ for page in ALL_PAGES:
     if h1_count != 1:
         problems.append(f"{r}: <h1> が1つではない（{h1_count}個）")
     hero = between(s, '<div class="page-hero">', "<!-- ===== 見出し帯ここまで")
-    if me and '<h1 class="page-title"' not in hero:
+    if me and me not in LANDING_PAGES and '<h1 class="page-title"' not in hero:
         problems.append(f'{r}: 見出し帯（<div class="page-hero"> … <!-- ===== 見出し帯ここまで ===== -->）の中に <h1 class="page-title"> がない')
 
     # 共通部分が全ページで同じか
@@ -556,6 +598,14 @@ for page in ALL_PAGES:
     for name, block in blocks.items():
         if not block:
             problems.append(f"{r}: 共通部分「{name}」が見つからない（目印のコメント {SHARED_BLOCKS[name][0]} … {SHARED_BLOCKS[name][1]}）")
+            continue
+        if me in LANDING_PAGES and block is blocks["ヘッダー・グローバルナビ"]:
+            continue
+        if LANDING.get(me, {}).get("own_footer") and name == "フッター":  # 別のフッター：トップのフッターにあるリンク（自分への分を除く）は、ここにも置く
+            links = lambda f, text: {site_path(f, h) for h in re.findall(r'<a href="([^"#]*)"', text) if "://" not in h}
+            lack = links("index.html", between(read("index.html"), *SHARED_BLOCKS[name])) - {me} - links(r, block)
+            if lack:
+                problems.append(f"{r}: フッターに、トップのフッターにあるリンクがない: {names(sorted(lack))}")
             continue
         shared.setdefault(name, {}).setdefault(normalize_shared(block, "" if is404 else prefix), []).append(r)
 
@@ -664,49 +714,60 @@ if s404:
         problems.append(f'404.html: github.io 用の基準パス var p="{m.group(1)}" をリポジトリ名に合わせて "/{repo}/" にする'
                         "（スクリプトの中身が変わるので、全ページの CSP のハッシュも直す）")
 
-# ---------- 6. style.css ----------
-if css:
-    if re.search(r"@import\b", css):
-        problems.append("style.css: @import は使わない（外部のライブラリ・フォントは使わない。CSS は1ファイル）")
-    if re.search(r"@font-face\b", css):
-        problems.append("style.css: Webフォント（@font-face）は使わない（日本語は端末の標準フォント）")
-    for url in re.findall(r"""url\(\s*["']?([^"')\s]+)""", css):
-        if url.startswith("data:"):
-            continue
-        if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//)", url, re.I):
-            problems.append(f"style.css: 外部のファイルを読まない: url({url[:80]})")
-        elif url.startswith("/"):
-            problems.append(f"style.css: ルートから始まるパスは使わない（相対パスにする）: url({url})")
-        elif not os.path.exists(os.path.join(ROOT, "assets", "css", urllib.parse.unquote(url.split("#")[0].split("?")[0]))):
-            problems.append(f"style.css: CSS で使っている画像が見つからない: url({url})")
-        elif os.path.basename(url).startswith("placeholder-"):
-            placeholder_imgs["assets/css/style.css"] = placeholder_imgs.get("assets/css/style.css", 0) + 1
-    # 色の値は :root の変数にまとめる（ほかの場所に色を直接書かない）
-    body_css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-    body_css = re.sub(r"url\([^)]*\)", "url()", body_css)
-    body_css = re.sub(r":root\s*\{[^{}]*\}", "", body_css)
-    for m in re.finditer(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\(\s*[\d.]", body_css):
-        line = body_css[: m.start()].count("\n") + 1
-        snippet = body_css[max(0, body_css.rfind("\n", 0, m.start()) + 1): body_css.find("\n", m.end())].strip()
-        problems.append(f"style.css: 色の値は :root の変数に書き、ほかの場所では var(--…) を使う: {snippet[:80]}")
-    if count_marks(css):
-        placeholder_marks["assets/css/style.css"] = count_marks(css)
+# ---------- 6・7. CSS と画面幅の区切り（ふつうは style.css と main.js の1組。landing_pages に別の CSS・JS があれば、それも） ----------
+SHEETS = [("assets/css/style.css", css, "assets/js/main.js", js)]
+for lp in LANDING.values():
+    if "css" in lp or "js" in lp:
+        a, b = lp.get("css", "assets/css/style.css"), lp.get("js", "assets/js/main.js")
+        for f in (a, b):
+            if not os.path.exists(os.path.join(ROOT, f)):
+                problems.append(f"{f} がない（tools/site_config.json の landing_pages）")
+        if os.path.exists(os.path.join(ROOT, a)) and os.path.exists(os.path.join(ROOT, b)):
+            SHEETS.append((a, read(a), b, read(b)))
+for css_path, css, js_path, js in SHEETS:
+    css_name, js_name = os.path.basename(css_path), os.path.basename(js_path)
+    if css:
+        if re.search(r"@import\b", css):
+            problems.append(f"{css_name}: @import は使わない（外部のライブラリ・フォントは使わない。CSS は1ファイル）")
+        if re.search(r"@font-face\b", css):
+            problems.append(f"{css_name}: Webフォント（@font-face）は使わない（日本語は端末の標準フォント）")
+        for url in re.findall(r"""url\(\s*["']?([^"')\s]+)""", css):
+            if url.startswith("data:"):
+                continue
+            if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//)", url, re.I):
+                problems.append(f"{css_name}: 外部のファイルを読まない: url({url[:80]})")
+            elif url.startswith("/"):
+                problems.append(f"{css_name}: ルートから始まるパスは使わない（相対パスにする）: url({url})")
+            elif not os.path.exists(os.path.join(ROOT, "assets", "css", urllib.parse.unquote(url.split("#")[0].split("?")[0]))):
+                problems.append(f"{css_name}: CSS で使っている画像が見つからない: url({url})")
+            elif os.path.basename(url).startswith("placeholder-"):
+                placeholder_imgs[css_path] = placeholder_imgs.get(css_path, 0) + 1
+        # 色の値は :root の変数にまとめる（ほかの場所に色を直接書かない）
+        body_css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+        body_css = re.sub(r"url\([^)]*\)", "url()", body_css)
+        body_css = re.sub(r":root\s*\{[^{}]*\}", "", body_css)
+        for m in re.finditer(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\(\s*[\d.]", body_css):
+            line = body_css[: m.start()].count("\n") + 1
+            snippet = body_css[max(0, body_css.rfind("\n", 0, m.start()) + 1): body_css.find("\n", m.end())].strip()
+            problems.append(f"{css_name}: 色の値は :root の変数に書き、ほかの場所では var(--…) を使う: {snippet[:80]}")
+        if count_marks(css):
+            placeholder_marks[css_path] = count_marks(css)
 
-# ---------- 7. 画面幅の区切り ----------
-# 「未満」側（max-width）は .98 で書く（拡大率 125% などの小数の画面幅で、どちらにも当たらない隙間を作らない）
-bad_max = sorted({v for q in re.findall(r"@media[^{]*", css) for v in re.findall(r"max-width:\s*([\d.]+)px", q) if not v.endswith(".98")}, key=float)
-for v in bad_max:
-    problems.append(f"style.css: @media の (max-width: {v}px) は .98 で書く（例：960px 未満なら (max-width: 959.98px)）")
-if js:
-    bp = re.search(r"NAV_BREAKPOINT\s*=\s*(\d+)", js)
-    if not bp:
-        problems.append("main.js: NAV_BREAKPOINT が見つからない")
-    else:
-        n = int(bp.group(1))
-        if f"(min-width: {n}px)" not in css or f"(max-width: {n - 1}.98px)" not in css:
-            problems.append(f"main.js の NAV_BREAKPOINT（{n}）と style.css の区切り（min-width: {n}px／max-width: {n - 1}.98px）が合っていない")
-    if count_marks(js):
-        placeholder_marks["assets/js/main.js"] = count_marks(js)
+    # ---------- 7. 画面幅の区切り ----------
+    # 「未満」側（max-width）は .98 で書く（拡大率 125% などの小数の画面幅で、どちらにも当たらない隙間を作らない）
+    bad_max = sorted({v for q in re.findall(r"@media[^{]*", css) for v in re.findall(r"max-width:\s*([\d.]+)px", q) if not v.endswith(".98")}, key=float)
+    for v in bad_max:
+        problems.append(f"{css_name}: @media の (max-width: {v}px) は .98 で書く（例：960px 未満なら (max-width: 959.98px)）")
+    if js:
+        bp = re.search(r"NAV_BREAKPOINT\s*=\s*(\d+)", js)
+        if not bp:
+            problems.append(f"{js_name}: NAV_BREAKPOINT が見つからない")
+        else:
+            n = int(bp.group(1))
+            if f"(min-width: {n}px)" not in css or f"(max-width: {n - 1}.98px)" not in css:
+                problems.append(f"{js_name} の NAV_BREAKPOINT（{n}）と {css_name} の区切り（min-width: {n}px／max-width: {n - 1}.98px）が合っていない")
+        if count_marks(js):
+            placeholder_marks[js_path] = count_marks(js)
 
 # ---------- 8. 【要入力】の印・仮画像（ひな形から作ったときの埋め忘れ） ----------
 for r in sorted(set(placeholder_marks) | set(placeholder_imgs)):

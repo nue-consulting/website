@@ -451,6 +451,83 @@
     update();
   });
 
+  /* ---------- 頼み方を選ぶ見本（.try）：JavaScript が動くときだけ、1つずつ切り替える形にする ---------- */
+  each(document.querySelectorAll(".try"), function (box) {
+    var list = box.querySelector(".try__tabs");
+    var tabs = Array.prototype.slice.call(box.querySelectorAll(".try__tab"));
+    var items = Array.prototype.slice.call(box.querySelectorAll(".try__item"));
+    var select = function (n, focus) {
+      tabs.forEach(function (t, i) {
+        var on = i === n;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        if (on) t.removeAttribute("tabindex"); else t.setAttribute("tabindex", "-1");
+        items[i].hidden = !on;
+        items[i].classList.toggle("is-shown", on && focus !== null);
+      });
+      if (focus) tabs[n].focus();
+    };
+    box.querySelector(".try__side").hidden = false;
+    list.setAttribute("role", "tablist");
+    list.setAttribute("aria-labelledby", "try-hint");
+    tabs.forEach(function (t) { t.setAttribute("role", "tab"); t.setAttribute("aria-controls", t.getAttribute("data-for")); });
+    box.classList.add("is-tabs");
+    items.forEach(function (it, i) {
+      it.setAttribute("role", "tabpanel");
+      it.setAttribute("aria-labelledby", tabs[i].id);
+      it.setAttribute("tabindex", "0");
+    });
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        select((to + tabs.length) % tabs.length, true);
+      });
+    });
+    select(0, null);
+  });
+
+  var yen = function (v) { return String(v).replace(/\B(?=(\d{3})+$)/g, ",") + "円"; };
+
+  /* ---------- お品書き：「相談に入れる」を押すと、フォームの同じメニューに印が付く ---------- */
+  (function () {
+    var adds = Array.prototype.slice.call(document.querySelectorAll(".dish__add"));
+    var bar = document.querySelector(".picked");
+    if (!adds.length || !bar) return;
+    var text = bar.querySelector(".picked__text");
+    var show = function () {
+      var n = 0, sum = 0, more = false, set = Number(bar.getAttribute("data-set"));
+      adds.forEach(function (b) {
+        var on = document.getElementById(b.getAttribute("data-menu")).checked;
+        if (on) { n++; sum += Number(b.getAttribute("data-yen")); more = more || b.hasAttribute("data-more"); }
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.closest(".dish").classList.toggle("is-picked", on);
+      });
+      bar.hidden = !n;
+      var hint = n === adds.length ? "まるごとなら" + yen(set) + "です。"
+        : sum > set ? "6つまるごとのほうが安く、" + yen(set) + "です。"
+        : sum === set ? "同じ金額で、6つまるごと頼めます。"
+        : set - sum <= 10000 ? "あと" + yen(set - sum) + "で、6つまるごと頼めます。" : "";
+      text.textContent = n ? n + "つ選びました。" + (n === adds.length ? "" : "合わせて" + yen(sum) + (more ? "〜" : "") + "です。") + hint : "";
+    };
+    adds.forEach(function (b) {
+      var box = document.getElementById(b.getAttribute("data-menu"));
+      b.hidden = false;
+      b.addEventListener("click", function () { box.checked = !box.checked; show(); });
+      box.addEventListener("change", show);
+    });
+    show();
+  })();
+
+  /* ---------- 係のタブ：横に長くて見切れる画面では、いま見ている係が見える所まで寄せておく ---------- */
+  each(document.querySelectorAll(".tabs__list"), function (list) {
+    var me = list.querySelector("[aria-current]");
+    if (me && list.scrollWidth > list.clientWidth) {
+      list.scrollLeft += me.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - me.offsetWidth) / 2;
+    }
+  });
+
   /* ---------- キーボードで移った部品の上の端が、固定ヘッダーに隠れないようにする ----------
      画面の中にもう見えている部品へ移るときは、ブラウザがページを動かさないことがあり、CSS の余白の指定だけでは足りない */
   document.addEventListener("focusin", function (e) {

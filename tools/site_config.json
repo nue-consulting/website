@@ -13,7 +13,8 @@
     "old_service_markers: 旧サイトのサービスの名前（画像配信の URL などに含まれる文字）。残っていたら知らせる",
     "analytics_pixel: アクセス解析の計測画像の読み込み元（例 https://計測サービスのホスト名）。Cookie を使わない、画像を1つ読み込ませて数える型だけ（CLAUDE.md 6.4）。使わないなら空文字。入れたら全ページの CSP の img-src にも同じものを足し、各ページに計測画像を1つ置く（フッターの後ろ）",
     "shared_blocks: 全ページで同じ内容にする共通部分（header＝ヘッダーとナビ・contact＝お問い合わせ帯・footer＝フッター）。1ページ型は contact を使わない",
-    "1ページ型：メニューはページの中のセクション（#features など）へ移るリンク。お問い合わせはトップページの #contact に置く"
+    "1ページ型：メニューはページの中のセクション（#features など）へ移るリンク。お問い合わせはトップページの #contact に置く",
+    "landing_pages: 係ごとの紹介ページ（ロゴとナビが、ほかのページと違うもの）。name＝サービスの名前（<title> の後ろと og:site_name）、own_footer＝フッターのサービスの名前だけが違う（行き先が同じことは確かめる）"
   ],
   "site_name": "うちのWeb係",
   "site_url": "https://www.nue-consulting.com/",
@@ -38,5 +39,11 @@
   ],
   "allowed_iframes": [],
   "old_service_markers": [],
-  "analytics_pixel": "https://yojiumaji.goatcounter.com"
+  "analytics_pixel": "https://yojiumaji.goatcounter.com",
+  "landing_pages": {
+    "eigyo-jimu/": {
+      "name": "うちの営業事務係",
+      "own_footer": true
+    }
+  }
 }

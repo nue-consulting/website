@@ -490,6 +490,11 @@
 
   var yen = function (v) { return String(v).replace(/\B(?=(\d{3})+$)/g, ",") + "円"; };
 
+  /* ---------- 「2つ一緒に相談する」：フォームの、相手の係に印を付ける ---------- */
+  each(document.querySelectorAll("a[data-kk]"), function (a) {
+    a.addEventListener("click", function () { document.getElementById("f-kk-" + a.getAttribute("data-kk")).checked = true; });
+  });
+
   /* ---------- お品書き：「相談に入れる」を押すと、フォームの同じメニューに印が付く ---------- */
   (function () {
     var adds = Array.prototype.slice.call(document.querySelectorAll(".dish__add"));

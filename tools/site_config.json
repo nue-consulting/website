@@ -44,6 +44,14 @@
     "eigyo-jimu/": {
       "name": "うちの営業事務係",
       "own_footer": true
+    },
+    "saiyo/": {
+      "name": "うちの採用係",
+      "own_footer": true
+    },
+    "somu/": {
+      "name": "うちの総務係",
+      "own_footer": true
     }
   }
 }

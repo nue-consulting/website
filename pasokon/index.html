@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.nue-consulting.com 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U=' 'sha256-F5KLBaZ2o/7K+NiLPH9sYAgKS5v1W6GIOlRsIuiCIig='; style-src 'self' https://www.nue-consulting.com; img-src 'self' data: https://www.nue-consulting.com https://yojiumaji.goatcounter.com; frame-src 'none'; base-uri 'self'; form-action 'self' https://ssgform.com">
+<title>パソコンの準備とフォルダの整理を、言葉で頼める - うちのパソコン係</title>
+<meta name="description" content="入社した人の準備、アカウントの一覧、共有フォルダの整理、AIを使うときの決まり。会社のパソコンのことを、言葉で頼める形にします。1つから頼めます。">
+<link rel="canonical" href="https://www.nue-consulting.com/pasokon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="うちのパソコン係">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="パソコンの準備とフォルダの整理を、言葉で頼める">
+<meta property="og:url" content="https://www.nue-consulting.com/pasokon/">
+<meta property="og:description" content="入社した人の準備、アカウントの一覧、共有フォルダの整理、AIを使うときの決まり。会社のパソコンのことを、言葉で頼める形にします。1つから頼めます。">
+<meta property="og:image" content="https://www.nue-consulting.com/assets/img/pasokon/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.className += " js";</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body class="kk k-pasokon">
+<!-- ===== 共通ヘッダー（このページだけは、ロゴとナビが別。係のタブは、どのページも同じ並び） ===== -->
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-logo" href="./"><span class="tag"><span class="tag__pre">うちの</span><span class="tag__name">パソコン係</span></span></a>
+    <a class="header-cta" href="#contact">無料で相談する</a>
+    <nav class="global-nav" aria-label="メインメニュー">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="global-nav-panel"><span class="nav-toggle__icon" aria-hidden="true"></span><span class="nav-toggle__label">メニュー</span></button>
+      <div class="global-nav__panel" id="global-nav-panel">
+        <ul class="global-nav__list">
+          <li class="global-nav__item"><a href="#try">試してみる</a></li>
+          <li class="global-nav__item"><a href="#menu">お品書き</a></li>
+          <li class="global-nav__item"><a href="#price">料金</a></li>
+          <li class="global-nav__item"><a href="#limits">引き受けないこと</a></li>
+          <li class="global-nav__item"><a href="#flow">ご利用の流れ</a></li>
+          <li class="global-nav__item"><a href="#faq">よくある質問</a></li>
+          <li class="global-nav__item global-nav__item--narrow"><a href="#give">お渡しするもの</a></li>
+          <li class="global-nav__item global-nav__item--cta"><a href="#contact">無料で相談する</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+<nav class="tabs" aria-label="係の一覧">
+  <ul class="tabs__list">
+    <li class="tabs__item k-web"><a class="tabs__link" href="../"><span class="tag"><span class="tag__name">Web係</span></span></a></li>
+    <li class="tabs__item k-eigyo-jimu"><a class="tabs__link" href="../eigyo-jimu/"><span class="tag"><span class="tag__name">営業事務係</span></span></a></li>
+    <li class="tabs__item k-saiyo"><a class="tabs__link" href="../saiyo/"><span class="tag"><span class="tag__name">採用係</span></span></a></li>
+    <li class="tabs__item"><span class="tabs__soon"><span class="tabs__name">契約係</span> <span class="tabs__state" lang="en">Coming soon</span></span></li>
+    <li class="tabs__item k-somu"><a class="tabs__link" href="../somu/"><span class="tag"><span class="tag__name">総務係</span></span></a></li>
+    <li class="tabs__item"><span class="tabs__soon"><span class="tabs__name">経理係</span> <span class="tabs__state" lang="en">Coming soon</span></span></li>
+    <li class="tabs__item"><span class="tabs__soon"><span class="tabs__name">給与係</span> <span class="tabs__state" lang="en">Coming soon</span></span></li>
+    <li class="tabs__item k-pasokon"><a class="tabs__link" href="./" aria-current="true"><span class="tag"><span class="tag__name">パソコン係</span></span></a></li>
+    <li class="tabs__item k-koho"><a class="tabs__link" href="../koho/"><span class="tag"><span class="tag__name">広報係</span></span></a></li>
+  </ul>
+</nav>
+<!-- ===== 共通ここまで ===== -->
+<main class="site-main" id="main">
+<section class="hero" aria-labelledby="page-title" data-motion>
+  <div class="hero__inner">
+    <div class="hero__text">
+      <h1 class="page-title hero__title" id="page-title"><span class="nw">パソコンのことも、</span><span class="nw">言葉で頼むだけ。</span></h1>
+      <p class="hero__lead">入社する人の準備、共有フォルダの整理、AIを使うときの決まり。くわしい人が1人もいなくても、聞けば次にすることが分かる形にします。設定するのは、御社の方です。</p>
+      <div class="hero__actions">
+        <a class="button button--light" href="#contact">無料で相談する</a>
+        <a class="hero__sub" href="#try">できあがりの例を見る</a>
+      </div>
+      <ul class="hero__points">
+        <li>1品10,000円から</li>
+        <li>1つから頼める</li>
+        <li>相談無料</li>
+      </ul>
+    </div>
+    <div class="hero__art">
+      <p class="visually-hidden">絵：来月入る人の準備を聞くと、必要なアカウントと、終わったこと・残っていることが分かる</p>
+      <div class="scene scene--pasokon" aria-hidden="true">
+        <div class="scene__stage">
+          <p class="say pc-ask t1">来月入る人の準備、どこまでできた？</p>
+          <div class="pc-win">
+            <p class="pc-win__bar"><i></i><i></i><i></i>入社の準備　1月4日</p>
+            <p class="pc-li t2"><i></i>パソコンを用意する</p>
+            <p class="pc-li t3"><i></i>メールアドレスを作る</p>
+            <p class="pc-li t4"><i></i>勤怠の登録をする</p>
+            <p class="pc-li t5"><i></i>二段階認証を入れる</p>
+            <p class="pc-li pc-li--todo t6"><i></i>共有フォルダの範囲</p>
+            <p class="pc-bar t7"><span></span>5つのうち4つ</p>
+          </div>
+          <div class="pc-net">
+            <svg viewBox="0 0 100 110">
+              <g class="pc-wires"><path class="t7" d="M50 55L22 22"/><path class="t8" d="M50 55L80 24"/><path class="t9" d="M50 55L20 82"/><path class="t10 pc-wire--todo" d="M50 55L82 84"/></g>
+              <circle cx="50" cy="55" r="15" class="f-bright"/><circle cx="50" cy="50" r="5" class="f-ink"/><path d="M40 65c1-7 5-9 10-9s9 2 10 9z" class="f-ink"/>
+              <g class="t7"><circle cx="22" cy="18" r="10.5" class="pc-node"/><path d="M3 6h18v13H3zM3 7l9 7 9-7" transform="translate(16 12) scale(.5)" class="pc-ico"/><text x="22" y="5" class="pc-txt">メール</text></g><g class="t8"><circle cx="80" cy="20" r="10.5" class="pc-node"/><path d="M12 3.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17M12 7v5.300l3.500 2" transform="translate(74 14) scale(.5)" class="pc-ico"/><text x="80" y="7" class="pc-txt">勤怠</text></g><g class="t9"><circle cx="20" cy="82" r="10.5" class="pc-node"/><path d="M12 3l8 3v5.500c0 4.700-3.200 8-8 9.500-4.800-1.500-8-4.800-8-9.500V6zM8.500 12l2.500 2.500 4.500-5" transform="translate(14 76) scale(.5)" class="pc-ico"/><text x="20" y="99" class="pc-txt">認証</text></g><g class="t10 pc-todo"><circle cx="82" cy="84" r="10.5" class="pc-node"/><path d="M3 6h6l2 2.500h10V19H3zM3 11.500h18" transform="translate(76 78) scale(.5)" class="pc-ico"/><text x="82" y="101" class="pc-txt">フォルダ</text></g>
+            </svg>
+          </div>
+          <div class="say say--reply pc-reply t11"><span class="tag"><span class="tag__pre">うちの</span><span class="tag__name">パソコン係</span></span><span>あと1つ。フォルダを、どこまで見せますか。</span></div>
+        </div>
+      </div>
+      <button class="motion-toggle" type="button" aria-label="動きを止める" hidden></button>
+    </div>
+  </div>
+</section>
+<div class="page-body kk-body">
+<section class="sec sec--deep" id="worries" aria-labelledby="worries-title">
+  <div class="sec__inner">
+    <h2 id="worries-title">こんなことで困っていませんか</h2>
+    <ul class="worries">
+        <li>新しい人の準備を、そのたびに思い出している</li>
+        <li>辞めた人のアカウントが、残っている気がする</li>
+        <li>「最新」という名前のファイルが、いくつもある</li>
+        <li>AIを使いたいが、何を見せていいか分からない</li>
+    </ul>
+  </div>
+</section>
+<section class="sec sec--tint sec--horizon" id="try" aria-labelledby="try-title">
+  <div class="sec__inner">
+    <h2 id="try-title">頼むと、こうなります</h2>
+    <p class="sec__lead">御社のAIに、こう頼むと、こう返ってきます。3つの頼み方を選んで見られます。会社名と人の名前は、架空のものです。</p>
+    <div class="try">
+      <div class="try__side" hidden>
+        <p class="try__hint" id="try-hint">頼み方を選んでください</p>
+        <div class="try__tabs">
+        <button type="button" class="try__tab" id="try-tab-1" data-for="try-1">1月4日に入る人の準備を、一覧にして</button>
+        <button type="button" class="try__tab" id="try-tab-2" data-for="try-2">このフォルダの名前、そろえたい</button>
+        <button type="button" class="try__tab" id="try-tab-3" data-for="try-3">AIに見せてはいけないものの決まりを作って</button>
+        </div>
+      </div>
+      <div class="try__items">
+      <div class="try__item" id="try-1" role="group" aria-labelledby="try-ask-1">
+        <h3 class="try__ask" id="try-ask-1">「1月4日に入る人の準備を、一覧にして」</h3>
+        <div class="try__window">
+          <p class="try__bar">できあがりの例</p>
+          <div class="try__out">
+            <p class="out-title">入社の準備（1月4日・営業の方）</p>
+            <ul class="out-list">
+              <li class="is-done">パソコンを用意する（棚の3番） <span class="chip chip--good">終わり</span></li>
+              <li class="is-done">メールアドレスを作る <span class="chip chip--good">終わり</span></li>
+              <li class="is-done">勤怠と予定表に登録する <span class="chip chip--good">終わり</span></li>
+              <li>二段階認証を入れる（本人と一緒に） <span class="chip chip--flag">初日に</span></li>
+              <li>共有フォルダで、見せる範囲を決める <span class="chip chip--flag">決めてください</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="try__reply">
+          <span class="tag tag--mini"><span class="tag__pre">うちの</span><span class="tag__name">パソコン係</span></span>
+          <p>営業の方に要る5つを並べました。共有フォルダは、見積書まで見せるかどうかを決めてください。</p>
+        </div>
+      </div>
+      <div class="try__item" id="try-2" role="group" aria-labelledby="try-ask-2">
+        <h3 class="try__ask" id="try-ask-2">「このフォルダの名前、そろえたい」</h3>
+        <div class="try__window">
+          <p class="try__bar">できあがりの例（ファイルの一覧を渡したとき）</p>
+          <div class="try__out">
+            <p class="out-title">名前の決まり：日付_相手_中身</p>
+            <table class="out-table">
+              <thead><tr><th scope="col">今の名前</th><th scope="col">そろえた案</th></tr></thead>
+              <tbody>
+                <tr><td>見積 最新.xlsx</td><td>20261210_みほん商店_見積書.xlsx</td></tr>
+                <tr><td>見積 最新(2).xlsx</td><td>20261215_みほん商店_見積書.xlsx</td></tr>
+                <tr class="is-flag"><td>コピー ~ 新しい.xlsx</td><td><span class="chip chip--flag">中身を確かめてください</span></td></tr>
+                <tr><td>IMG_2041.jpg</td><td>20261203_倉庫_看板の写真.jpg</td></tr>
+              </tbody>
+            </table>
+            <p class="flag">変える前に、フォルダを丸ごと写しておきます。元の名前の一覧も残します。</p>
+          </div>
+        </div>
+        <div class="try__reply">
+          <span class="tag tag--mini"><span class="tag__pre">うちの</span><span class="tag__name">パソコン係</span></span>
+          <p>4つのうち3つの案ができました。まだ変えていません。OKなら、写しを取ってから変えます。</p>
+        </div>
+      </div>
+      <div class="try__item" id="try-3" role="group" aria-labelledby="try-ask-3">
+        <h3 class="try__ask" id="try-ask-3">「AIに見せてはいけないものの決まりを作って」</h3>
+        <div class="try__window">
+          <p class="try__bar">できあがりの例</p>
+          <div class="try__out">
+            <p class="out-title">AIを使うときの、社内の決まり（1枚）</p>
+            <div class="out-cols">
+              <div>
+            <p class="out-h">見せてよい</p>
+            <ul class="out-marks">
+              <li>自分で書いた文や、お知らせの下書き</li>
+              <li>名前を消した表</li>
+              <li>だれでも見られる資料</li>
+            </ul>
+              </div>
+              <div>
+            <p class="out-h">見せない</p>
+            <ul class="out-marks out-marks--no">
+              <li>パスワード、マイナンバー</li>
+              <li>お客様や社員の住所・電話番号</li>
+              <li>外に出さない約束をしたもの</li>
+            </ul>
+              </div>
+            </div>
+            <p class="flag">迷ったら、見せる前に聞く。聞く相手：（お名前を入れてください）</p>
+          </div>
+        </div>
+        <div class="try__reply">
+          <span class="tag tag--mini"><span class="tag__pre">うちの</span><span class="tag__name">パソコン係</span></span>
+          <p>1枚にまとめました。御社で使っているAIの設定に合わせて、直す所があります。一緒に確かめましょう。</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="menu" aria-labelledby="menu-title">
+  <div class="sec__inner">
+    <h2 id="menu-title">お品書き</h2>
+    <p class="sec__lead">必要なものだけ、1つから頼めます。それぞれを、御社のAIに言葉で頼める形に作ってお渡しします。</p>
+    <ul class="dishes">
+      <li class="dish">
+        <svg class="dish__ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.3-4 2.6-6 6-6s5.7 2 6 6M15 5.3a3.2 3.2 0 010 5.4M17 14.4c2.4.7 3.8 2.6 4 5.6"/></svg>
+        <h3 class="dish__name">アカウントの一覧</h3>
+        <p class="dish__text">だれが、どのサービスを使っているかを表にします。パスワードは書きません。</p>
+        <p class="dish__give"><span>ご用意いただくもの</span>使っているサービスの名前</p>
+        <div class="dish__foot">
+          <p class="dish__price">料金 <strong>10,000円</strong></p>
+          <button type="button" class="dish__add" aria-pressed="false" data-menu="f-menu-1" data-yen="10000" hidden><span class="visually-hidden">アカウントの一覧を</span>相談に入れる</button>
+        </div>
+      </li>
+      <li class="dish">
+        <svg class="dish__ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 4h14v17H5zM9 4V2.5h6V4M8.5 13l2.5 2.5 4.5-5"/></svg>
+        <h3 class="dish__name">入社・退社の手順</h3>
+        <p class="dish__text">作るもの、止めるものを、順番に並べた一覧にします。</p>
+        <p class="dish__give"><span>ご用意いただくもの</span>今のやり方</p>
+        <div class="dish__foot">
+          <p class="dish__price">料金 <strong>10,000円</strong></p>
+          <button type="button" class="dish__add" aria-pressed="false" data-menu="f-menu-2" data-yen="10000" hidden><span class="visually-hidden">入社・退社の手順を</span>相談に入れる</button>
+        </div>
+      </li>
+      <li class="dish">
+        <svg class="dish__ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h6l2 2.5h10V19H3zM3 11.5h18"/></svg>
+        <h3 class="dish__name">共有フォルダの整理</h3>
+        <p class="dish__text">置き場所と名前の決まりを作り、直す案を出します。写しを取ってから変えます。</p>
+        <p class="dish__give"><span>ご用意いただくもの</span>ファイルの一覧</p>
+        <div class="dish__foot">
+          <p class="dish__price">料金 <strong>20,000円</strong></p>
+          <button type="button" class="dish__add" aria-pressed="false" data-menu="f-menu-3" data-yen="20000" hidden><span class="visually-hidden">共有フォルダの整理を</span>相談に入れる</button>
+        </div>
+      </li>
+      <li class="dish">
+        <svg class="dish__ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></svg>
+        <h3 class="dish__name">使い方の手引き</h3>
+        <p class="dish__text">予定表や印刷など、よく聞かれることを1枚ずつの手引きにします。</p>
+        <p class="dish__give"><span>ご用意いただくもの</span>よく聞かれること</p>
+        <div class="dish__foot">
+          <p class="dish__price">料金 <strong>10,000円</strong></p>
+          <button type="button" class="dish__add" aria-pressed="false" data-menu="f-menu-4" data-yen="10000" hidden><span class="visually-hidden">使い方の手引きを</span>相談に入れる</button>
+        </div>
+      </li>
+      <li class="dish">
+        <svg class="dish__ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8zM18.5 16.5v4M16.5 18.5h4"/></svg>
+        <h3 class="dish__name">AIの使い始め</h3>
+        <p class="dish__text">御社の仕事に合う使い方を選び、頼み方の例を作ります。</p>
+        <p class="dish__give"><span>ご用意いただくもの</span>やってみたい仕事</p>
+        <div class="dish__foot">
+          <p class="dish__price">料金 <strong>10,000円</strong></p>
+          <button type="button" class="dish__add" aria-pressed="false" data-menu="f-menu-5" data-yen="10000" hidden><span class="visually-hidden">AIの使い始めを</span>相談に入れる</button>
+        </div>
+      </li>
+      <li class="dish">
+        <svg class="dish__ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v5.5c0 4.7-3.2 8-8 9.5-4.8-1.5-8-4.8-8-9.5V6zM8.5 12l2.5 2.5 4.5-5"/></svg>
+        <h3 class="dish__name">AIを使うときの決まり</h3>
+        <p class="dish__text">見せてよいもの・いけないものを、1枚にまとめます。</p>
+        <p class="dish__give"><span>ご用意いただくもの</span>扱っている情報の種類</p>
+        <div class="dish__foot">
+          <p class="dish__price">料金 <strong>10,000円</strong></p>
+          <button type="button" class="dish__add" aria-pressed="false" data-menu="f-menu-6" data-yen="10000" hidden><span class="visually-hidden">AIを使うときの決まりを</span>相談に入れる</button>
+        </div>
+      </li>
+    </ul>
+    <div class="picked" data-set="50000" hidden>
+      <p class="picked__text" role="status"></p>
+      <a class="button" href="#contact">選んだものを相談する</a>
+    </div>
+    <div class="near">
+      <h3 class="near__title">仕事の近い係</h3>
+      <ul class="near__list">
+        <li class="k-somu"><a class="near__link" href="../somu/"><span class="tag tag--near"><span class="tag__pre">うちの</span><span class="tag__name">総務係</span></span><span class="near__one">お知らせ・議事録・マニュアル</span></a></li>
+        <li class="k-saiyo"><a class="near__link" href="../saiyo/"><span class="tag tag--near"><span class="tag__pre">うちの</span><span class="tag__name">採用係</span></span><span class="near__one">採用ページ・求人原稿・面接の連絡</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="sec sec--tint" id="give" aria-labelledby="give-title">
+  <div class="sec__inner">
+    <h2 id="give-title">お渡しするもの</h2>
+    <p class="sec__lead">4つのファイルをお渡しします。御社の場所に置いて、お使いのAIで使えます。</p>
+    <div class="give give--pair">
+      <dl class="give__list">
+          <div class="give__row"><dt>本番用の表</dt><dd>Excelのファイルです。記録の表と、できあがりの形が、1つに入っています。</dd></div>
+          <div class="give__row"><dt>練習用の表</dt><dd>架空の会社の記録が入った、同じ形のExcelです。まず、こちらで試せます。</dd></div>
+          <div class="give__row"><dt>AI向けの説明書</dt><dd>御社のAIに読ませるものです。書く場所、頼まれたときの手順、してはいけないことが書いてあります。</dd></div>
+          <div class="give__row"><dt>使い方の手引き</dt><dd>御社の方が読むPDFです。頼み方の例、1か月の流れ、困ったときの直し方が書いてあります。</dd></div>
+        </dl>
+      <div class="give__need">
+          <h3 class="give__need-title">ご用意いただくもの</h3>
+          <p>Excelの入ったパソコンと、御社でお使いのAIです。ファイルを直せるAIなら、記録まで言葉で頼めます。直せないAIのときは、表に貼り付ける行を出してもらう形になります。どちらになるかは、お見積もりの前に確かめます。</p>
+        </div>
+      <figure class="give__shot">
+          <img src="../assets/img/pasokon/guide.png" width="1200" height="431" alt="使い方の手引きの見本。予定表で会議を入れるやり方が、「予定表を開き、日付のマスを押す」から「保存を押す」まで4つに分かれ、見る所と、気をつけることが書いてある" loading="lazy">
+          <figcaption>どこを押すかまで、1つずつ並びます（練習用の画面）。<a href="../assets/img/pasokon/guide.png">画像を大きく見る<span class="visually-hidden">（使い方の手引き）</span></a></figcaption>
+        </figure>
+      <figure class="give__shot">
+          <img src="../assets/img/pasokon/ready.png" width="1200" height="426" alt="入社の準備の一覧の見本。パソコン、メールアドレス、共有フォルダ、二段階認証など7つの準備が、期日の順に並び、「終わり」「これから」と印が付いている" loading="lazy">
+          <figcaption>入社の日を入れると、パソコンまわりの準備が期日の順に並びます（練習用の画面。お名前は架空のものです）。<a href="../assets/img/pasokon/ready.png">画像を大きく見る<span class="visually-hidden">（入社の準備の一覧）</span></a></figcaption>
+        </figure>
+    </div>
+  </div>
+</section>
+<section class="sec sec--deep sec--price" id="price" aria-labelledby="price-title">
+  <div class="sec__inner">
+    <h2 id="price-title">料金</h2>
+    <p class="sec__lead">1品から試せます。係が増えるほど、1つあたりは安くなり、仕事どうしがつながります。</p>
+    <ol class="stairs">
+      <li class="stair">
+        <h3 class="stair__name">1品だけ試す</h3>
+        <p class="stair__price"><strong>10,000円</strong><span>または20,000円</span></p>
+        <p>お品書きから1つ。文章や1枚にまとめるものは10,000円、記録や計算が続くものは20,000円です。</p>
+      </li>
+      <li class="stair">
+        <h3 class="stair__name">うちのパソコン係を、まるごと</h3>
+        <p class="stair__price"><strong>50,000円</strong></p>
+        <p>6つのメニューすべて。先に頼んだメニューの代金は、お渡しから3か月以内なら差し引きます。</p>
+      </li>
+      <li class="stair stair--top">
+        <h3 class="stair__name">2つ目の係から</h3>
+        <p class="stair__price"><span>1つ</span><strong>40,000円</strong></p>
+        <p>1つ目で作った会社の情報と決まりを使えるので、10,000円安くなります。係どうしもつなぎます。うちのWeb係も、1つ目に数えます。</p>
+      </li>
+    </ol>
+    <div class="pair">
+      <p class="pair__tags"><span class="k-pasokon"><span class="tag tag--near"><span class="tag__pre">うちの</span><span class="tag__name">パソコン係</span></span></span><span class="pair__plus">と</span><span class="k-somu"><span class="tag tag--near"><span class="tag__pre">うちの</span><span class="tag__name">総務係</span></span></span></p>
+      <p class="pair__text">入社の準備リストに、アカウントの準備も並びます。</p>
+      <p class="pair__price">2つで<strong>90,000円</strong></p>
+      <a class="button button--light" href="#contact" data-kk="somu">2つ一緒に相談する</a>
+    </div>
+    <div class="care">
+      <div class="care__head">
+        <h3 class="care__name">月々のお手入れ</h3>
+        <p class="care__who">2つ以上の係をお使いの会社だけ</p>
+        <p class="care__price"><strong>10,000円</strong><span>／月</span></p>
+        <p class="care__add">3つ目からは、係が1つ増えるごとに月3,000円</p>
+      </div>
+      <div class="care__body">
+        <ul class="ticks">
+          <li>書式や決まりの小さな直しを、月5か所まで</li>
+          <li>画面を見ながらのご相談を、月1回30分まで</li>
+          <li>AIのほうが変わったときの、説明書の直し</li>
+        </ul>
+        <p>入らなくても、仕組みはそのまま使えます。入ったあとは、お知らせいただくまで毎月続きます。やめるときは、前の月の末日までにお知らせください。</p>
+      </div>
+    </div>
+    <ul class="price-notes">
+      <li>表示の金額のほかに、消費税をいただくことはありません。</li>
+      <li>お支払いは、お渡ししたあとの銀行振込です。</li>
+      <li>支店ごとに書式が違うなど、作るものが増えるときは、作る前に金額をお知らせします。</li>
+      <li>お手入れに入っていないときの小さな直しは、1回5,000円（5か所まで）です。使い方のご質問は無料です。</li>
+      <li>お渡ししたものに、こちらの間違いがあったときは、お渡しした日から1年以内にお知らせいただければ、無料で直します。</li>
+    </ul>
+  </div>
+</section>
+<section class="sec sec--tint" id="limits" aria-labelledby="limits-title">
+  <div class="sec__inner">
+    <h2 id="limits-title">引き受けないこと</h2>
+    <p class="sec__lead">機械の修理や、すぐに駆けつけることは、お受けしていません。パスワードもお預かりしません。</p>
+    <div class="scope">
+      <div class="scope__do">
+        <h3 class="scope__title">うちのパソコン係がすること</h3>
+        <ul class="ticks">
+          <li>だれが何を使っているかを、見える形にする</li>
+          <li>することを順番に並べて、抜けをなくす</li>
+          <li>AIを使い始めるときの、決まりと頼み方を作る</li>
+        </ul>
+      </div>
+      <div class="scope__not">
+        <h3 class="scope__title">しないことと、頼む先</h3>
+        <dl class="limits">
+        <div class="limit"><dt>パソコンの修理、機械の設置</dt><dd>買ったお店・メーカーへ</dd></div>
+        <div class="limit"><dt>その日のうちの駆けつけ、夜間の見張り</dt><dd>保守の会社へ</dd></div>
+        <div class="limit"><dt>パスワードの預かり</dt><dd>お預かりしません</dd></div>
+        <div class="limit"><dt>ウイルスに感染したときの対応</dt><dd>専門の会社・警察の窓口へ</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="roles" aria-labelledby="roles-title">
+  <div class="sec__inner">
+    <h2 id="roles-title">だれが、何をするか</h2>
+    <ol class="roles">
+      <li class="role">
+        <p class="role__who">運営担当（人）</p>
+        <h3 class="role__what">御社用に、仕組みを作る</h3>
+        <p>やり方を伺って、ひな形・記録の表・AI向けの説明書を作り、お渡しします。</p>
+      </li>
+      <li class="role">
+        <p class="role__who">御社のAI</p>
+        <h3 class="role__what">下書きと、抜けの発見</h3>
+        <p>聞かれたことに、御社の手引きと一覧を見て答えます。終わっていないことを知らせます。</p>
+      </li>
+      <li class="role role--you">
+        <p class="role__who">御社</p>
+        <h3 class="role__what">確かめて、決める</h3>
+        <p>設定をするのは御社の方です。だれに何を見せるかを決めるのも御社です。</p>
+      </li>
+    </ol>
+    <div class="safe">
+      <h3 class="safe__title">情報の扱い</h3>
+      <dl class="safe__list">
+        <div class="safe__row"><dt>聞かないもの</dt><dd>パスワード、銀行のログイン、マイナンバーは、聞きません。預かりません。</dd></div>
+        <div class="safe__row"><dt>置き場所</dt><dd>ひな形も記録も、御社の場所に置きます。名義も御社のままです。</dd></div>
+        <div class="safe__row"><dt>AIに見せるもの</dt><dd>AIに見せた内容は、そのAIの会社に送られます。見せてよいものと、AIの側の設定を、お渡しの前に一緒に確かめます。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="sec sec--tint" id="flow" aria-labelledby="flow-title">
+  <div class="sec__inner">
+    <h2 id="flow-title">ご利用の流れ</h2>
+    <ol class="steps kk-steps">
+      <li class="step">
+        <h3 class="step__title">ご相談（無料）</h3>
+        <p>フォームから、困っていることをお知らせください。メニューが決まっていなくても大丈夫です。</p>
+      </li>
+      <li class="step">
+        <h3 class="step__title">今のやり方を伺う</h3>
+        <p>パソコンの台数、使っているサービス、困っていることを伺います。伺うのは、サービスの名前と、使っている方までです。パスワードは、書かないでください。金額をお知らせし、ご了承をいただいてから作ります。</p>
+      </li>
+      <li class="step">
+        <h3 class="step__title">御社用に作る</h3>
+        <p>ひな形、記録の表、AI向けの説明書を、御社のやり方に合わせて作ります。</p>
+      </li>
+      <li class="step">
+        <h3 class="step__title">一緒に試す</h3>
+        <p>次に入る方の準備や、よく使うフォルダを1つ使って試します。</p>
+      </li>
+      <li class="step">
+        <h3 class="step__title">お渡し</h3>
+        <p>使い方の手引きと一緒にお渡しします。その日から、御社のAIに言葉で頼めます。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="sec__inner sec__inner--split">
+    <div class="sec__head"><h2 id="faq-title">よくある質問</h2></div>
+    <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__q">くわしい人が社内にいません。</summary>
+          <div class="faq__a"><p>大丈夫です。画面のどこを押すかまで、手引きに書きます。設定するときに、一緒に見ることもできます。</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">どのAIを使えばいいか、相談できますか。</summary>
+          <div class="faq__a"><p>はい。料金と、入れた内容の扱いを、その時の公式の説明で比べてお渡しします。選ぶのは御社です。</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">AIに詳しくなくても使えますか。</summary>
+          <div class="faq__a"><p>はい。ふだんの言葉で頼めるように作ります。AIをまだお使いでないときは、選ぶところからご相談ください。</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">どのAIで使えますか。</summary>
+          <div class="faq__a"><p>御社でお使いのAIに合わせて作ります。AIによってできることが違うので、はじめに確かめてからお見積もりします。AIの利用料は、御社とAIの会社とのご契約になります。</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">AIが間違えることはありませんか。</summary>
+          <div class="faq__a"><p>あります。だから、金額の計算は決まった式で行い、分からない所は推測で埋めずに空けて聞くように作ります。最後は、御社の方が確かめてから使う形です。</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">月々の費用はかかりますか。</summary>
+          <div class="faq__a"><p>かかりません。お渡しした仕組みは、そのまま使い続けられます。AIの利用料は、御社とAIの会社とのご契約によります。2つ以上の係をお使いで、毎月の直しも頼みたいときだけ、月々のお手入れ（月10,000円から）があります。</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">2つ目の係を、あとから頼んでも安くなりますか。</summary>
+          <div class="faq__a"><p>はい。いつ頼んでも、2つ目からは1つ40,000円です。<a href="../">うちのWeb係</a>で作ったホームページも、1つ目に数えます。</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">メニューは1つだけでも頼めますか。</summary>
+          <div class="faq__a"><p>はい。1つから頼めます。使ってみてから、ほかのメニューや、ほかの係を足すこともできます。</p></div>
+        </details>
+    </div>
+  </div>
+</section>
+<section class="sec sec--contact" id="contact" aria-labelledby="contact-title">
+  <div class="sec__inner sec__inner--split">
+    <div class="sec__head">
+      <h2 id="contact-title">無料で相談する</h2>
+      <p class="sec__lead">困っていることを、そのままお書きください。内容を確かめて、運営担当からメールでご連絡します。</p>
+      <dl class="who">
+        <div><dt>サービス名</dt><dd>うちのパソコン係</dd></div>
+        <div><dt>運営</dt><dd>鵺（NUE）｜中小企業のAI活用支援</dd></div>
+        <div><dt>代表者</dt><dd>馬地洋治</dd></div>
+      </dl>
+    </div>
+    <form class="contact-form" id="contact-form" action="https://ssgform.com/s/r63WhicDxvJy" method="post">
+      <input type="hidden" name="係" value="うちのパソコン係">
+      <div class="form-field">
+        <label class="form-field__label" for="f-company">会社名（必須）</label>
+        <input id="f-company" name="会社名" type="text" autocomplete="organization" required data-error-required="会社名を入力してください。">
+      </div>
+      <div class="form-field">
+        <label class="form-field__label" for="f-name">お名前（必須）</label>
+        <input id="f-name" name="お名前" type="text" autocomplete="name" required data-error-required="お名前を入力してください。">
+      </div>
+      <div class="form-field">
+        <label class="form-field__label" for="f-email">メールアドレス（必須）</label>
+        <input id="f-email" name="メールアドレス" type="email" autocomplete="email" required data-error-required="メールアドレスを入力してください。" data-error-type="メールアドレスの形が正しくありません。例：info@example.com">
+      </div>
+      <fieldset class="form-menu">
+        <legend class="form-field__label">相談したいメニュー（いくつでも。決まっていなければ空のままで大丈夫です）</legend>
+        <div class="form-menu__list">
+            <div class="form-check"><input type="checkbox" id="f-menu-1" name="メニュー：アカウントの一覧" value="相談したい"><label for="f-menu-1">アカウントの一覧</label></div>
+            <div class="form-check"><input type="checkbox" id="f-menu-2" name="メニュー：入社・退社の手順" value="相談したい"><label for="f-menu-2">入社・退社の手順</label></div>
+            <div class="form-check"><input type="checkbox" id="f-menu-3" name="メニュー：共有フォルダの整理" value="相談したい"><label for="f-menu-3">共有フォルダの整理</label></div>
+            <div class="form-check"><input type="checkbox" id="f-menu-4" name="メニュー：使い方の手引き" value="相談したい"><label for="f-menu-4">使い方の手引き</label></div>
+            <div class="form-check"><input type="checkbox" id="f-menu-5" name="メニュー：AIの使い始め" value="相談したい"><label for="f-menu-5">AIの使い始め</label></div>
+            <div class="form-check"><input type="checkbox" id="f-menu-6" name="メニュー：AIを使うときの決まり" value="相談したい"><label for="f-menu-6">AIを使うときの決まり</label></div>
+        </div>
+      </fieldset>
+      <fieldset class="form-menu">
+        <legend class="form-field__label">一緒に相談したい係（いくつでも）</legend>
+        <div class="form-menu__list">
+          <div class="form-check"><input type="checkbox" id="f-kk-web" name="一緒に：うちのWeb係" value="相談したい"><label for="f-kk-web">うちのWeb係</label></div>
+          <div class="form-check"><input type="checkbox" id="f-kk-eigyo-jimu" name="一緒に：うちの営業事務係" value="相談したい"><label for="f-kk-eigyo-jimu">うちの営業事務係</label></div>
+          <div class="form-check"><input type="checkbox" id="f-kk-saiyo" name="一緒に：うちの採用係" value="相談したい"><label for="f-kk-saiyo">うちの採用係</label></div>
+          <div class="form-check"><input type="checkbox" id="f-kk-somu" name="一緒に：うちの総務係" value="相談したい"><label for="f-kk-somu">うちの総務係</label></div>
+          <div class="form-check"><input type="checkbox" id="f-kk-koho" name="一緒に：うちの広報係" value="相談したい"><label for="f-kk-koho">うちの広報係</label></div>
+        </div>
+      </fieldset>
+      <div class="form-field">
+        <label class="form-field__label" for="f-message">ご相談の内容（必須）</label>
+        <textarea id="f-message" name="ご相談の内容" rows="6" required data-error-required="ご相談の内容を入力してください。"></textarea>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="f-agree" name="プライバシーポリシー" value="同意する" required data-error-required="プライバシーポリシーに同意する場合は、チェックを入れてください。">
+        <label for="f-agree"><a href="../privacy/">プライバシーポリシー</a>に同意する（必須）</label>
+      </div>
+      <div class="form-trap" aria-hidden="true">
+        <input type="text" name="wana" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="button" type="submit">送信する</button>
+    </form>
+  </div>
+</section>
+</div>
+</main>
+<!-- ===== 共通フッター（このページだけは、サービスの名前が別。行き先は、どのページも同じ） ===== -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__company">
+      <p class="site-footer__name">うちのパソコン係</p>
+      <p class="site-footer__address">運営：鵺（NUE）｜中小企業のAI活用支援</p>
+    </div>
+    <ul class="site-footer__links">
+      <li><a href="../privacy/">プライバシーポリシー</a></li>
+      <li><a href="../tokushoho/">特定商取引法に基づく表記</a></li>
+      <li><a href="../accessibility/">ウェブアクセシビリティ方針</a></li>
+    </ul>
+    <p class="site-footer__copy"><span lang="en">Copyright ©</span> 2026 鵺 <span lang="en">All Rights Reserved.</span></p>
+  </div>
+</footer>
+<img class="visually-hidden" src="https://yojiumaji.goatcounter.com/count?p=/pasokon/" alt="" width="1" height="1">
+</body>
+</html>

@@ -52,6 +52,14 @@
     "somu/": {
       "name": "うちの総務係",
       "own_footer": true
+    },
+    "pasokon/": {
+      "name": "うちのパソコン係",
+      "own_footer": true
+    },
+    "koho/": {
+      "name": "うちの広報係",
+      "own_footer": true
     }
   }
 }

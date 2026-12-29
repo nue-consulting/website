@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.nue-consulting.com 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U=' 'sha256-F5KLBaZ2o/7K+NiLPH9sYAgKS5v1W6GIOlRsIuiCIig='; style-src 'self' https://www.nue-consulting.com; img-src 'self' data: https://www.nue-consulting.com https://yojiumaji.goatcounter.com; frame-src 'none'; base-uri 'self'; form-action 'self' https://ssgform.com">
+<title>料金シミュレーター - うちのWeb係</title>
+<meta name="description" content="頼みたいものを選ぶと、作るときに1回だけかかる金額と、毎月かかる金額が出ます。ホームページと、会社の事務を言葉で頼めるようにするサービスの、料金のめやすです。">
+<link rel="canonical" href="https://www.nue-consulting.com/ryokin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="うちのWeb係">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="料金シミュレーター">
+<meta property="og:url" content="https://www.nue-consulting.com/ryokin/">
+<meta property="og:description" content="頼みたいものを選ぶと、作るときに1回だけかかる金額と、毎月かかる金額が出ます。ホームページと、会社の事務を言葉で頼めるようにするサービスの、料金のめやすです。">
+<meta property="og:image" content="https://www.nue-consulting.com/assets/img/common/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.className += " js";</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body class="kk k-web page-ryokin">
+<!-- ===== 共通ヘッダー（全ページ同じ。変更するときは全ページを揃える） ===== -->
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-logo" href="../"><span class="tag"><span class="tag__pre">うちの</span><span class="tag__name">Web係</span></span></a>
+    <a class="header-cta" href="../#contact">無料で相談する</a>
+    <nav class="global-nav" aria-label="メインメニュー">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="global-nav-panel"><span class="nav-toggle__icon" aria-hidden="true"></span><span class="nav-toggle__label">メニュー</span></button>
+      <div class="global-nav__panel" id="global-nav-panel">
+        <ul class="global-nav__list">
+          <li class="global-nav__item"><a href="../#features">特長</a></li>
+          <li class="global-nav__item"><a href="../#services">できること</a></li>
+          <li class="global-nav__item"><a href="../#flow">ご利用の流れ</a></li>
+          <li class="global-nav__item"><a href="../#price">費用の考え方</a></li>
+          <li class="global-nav__item"><a href="../#faq">よくある質問</a></li>
+          <li class="global-nav__item global-nav__item--cta"><a href="../#contact">無料で相談する</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+<nav class="tabs" aria-label="係の一覧">
+  <ul class="tabs__list">
+    <li class="tabs__item k-web"><a class="tabs__link" href="../" aria-current="true"><span class="tag"><span class="tag__name">Web係</span></span></a></li>
+    <li class="tabs__item k-eigyo-jimu"><a class="tabs__link" href="../eigyo-jimu/"><span class="tag"><span class="tag__name">営業事務係</span></span></a></li>
+    <li class="tabs__item k-saiyo"><a class="tabs__link" href="../saiyo/"><span class="tag"><span class="tag__name">採用係</span></span></a></li>
+    <li class="tabs__item"><span class="tabs__soon"><span class="tabs__name">契約係</span> <span class="tabs__state" lang="en">Coming soon</span></span></li>
+    <li class="tabs__item k-somu"><a class="tabs__link" href="../somu/"><span class="tag"><span class="tag__name">総務係</span></span></a></li>
+    <li class="tabs__item"><span class="tabs__soon"><span class="tabs__name">経理係</span> <span class="tabs__state" lang="en">Coming soon</span></span></li>
+    <li class="tabs__item"><span class="tabs__soon"><span class="tabs__name">給与係</span> <span class="tabs__state" lang="en">Coming soon</span></span></li>
+    <li class="tabs__item k-pasokon"><a class="tabs__link" href="../pasokon/"><span class="tag"><span class="tag__name">パソコン係</span></span></a></li>
+    <li class="tabs__item k-koho"><a class="tabs__link" href="../koho/"><span class="tag"><span class="tag__name">広報係</span></span></a></li>
+  </ul>
+</nav>
+<!-- ===== 共通ここまで ===== -->
+<main class="site-main" id="main">
+<!-- ===== ページ見出し帯（見出し。ページごとに変わる） ===== -->
+<div class="page-hero">
+  <div class="page-hero__inner">
+    <h1 class="page-title">料金シミュレーター</h1>
+    <p class="page-hero__lead">頼みたいものを選ぶと、作るときに1回だけかかる金額と、毎月かかる金額が出ます。</p>
+  </div>
+</div>
+<!-- ===== 見出し帯ここまで ===== -->
+<div class="page-body kk-body">
+<section class="sec sec--tint sec--ryo" id="sim" aria-labelledby="sim-title">
+  <div class="sec__inner">
+    <h2 id="sim-title">頼みたいものを選ぶ</h2>
+    <p class="ryo-nojs">ここで選んで計算するには、ブラウザのJavaScriptを使えるようにしてください。金額の例は、下の「よくある組み合わせ」にあります。</p>
+    <div class="ryo" data-set="50000" data-next="40000" data-care="10000" data-care-add="3000" hidden>
+      <div class="ryo__pick">
+        <fieldset class="ryo-card" id="ryo-web">
+          <legend class="ryo-card__title">ホームページ</legend>
+          <div class="ryo-list">
+            <label class="ryo-opt" for="ryo-web-none"><input type="radio" id="ryo-web-none" name="ryo-web" value="none" checked><span class="ryo-opt__text"><span class="ryo-opt__name">頼まない</span></span></label>
+            <label class="ryo-opt" for="ryo-web-renew"><input type="radio" id="ryo-web-renew" name="ryo-web" value="renew" data-yen="50000" data-name="ホームページの作り変え"><span class="ryo-opt__text"><span class="ryo-opt__name">今のホームページを作り変える</span><span class="ryo-opt__yen">50,000円〜</span></span></label>
+            <label class="ryo-opt" for="ryo-web-new"><input type="radio" id="ryo-web-new" name="ryo-web" value="new" data-yen="100000" data-name="ホームページを新しく作る"><span class="ryo-opt__text"><span class="ryo-opt__name">ホームページを新しく作る</span><span class="ryo-opt__yen">100,000円〜</span></span></label>
+          </div>
+          <p class="ryo-card__note">「〜」の付いた金額は、ページの数などで変わります。</p>
+        </fieldset>
+        <div class="ryo-card" role="group" aria-labelledby="ryo-kk-title">
+          <h3 class="ryo-card__title" id="ryo-kk-title">会社の事務（AIに言葉で頼めるようにします）</h3>
+          <p class="ryo-card__note">1つの係の6つすべてで50,000円。2つ目の係からは、1つ40,000円です（ホームページも、1つ目に数えます）。</p>
+        <fieldset class="ryo-kk k-eigyo-jimu" data-slug="eigyo-jimu" data-name="うちの営業事務係">
+          <legend class="ryo-kk__name"><span class="tag tag--near"><span class="tag__pre">うちの</span><span class="tag__name">営業事務係</span></span></legend>
+          <p class="ryo-kk__text">見積書・請求書・入金の記録など</p>
+          <div class="ryo-seg">
+            <label class="ryo-opt" for="ryo-eigyo-jimu-none"><input type="radio" id="ryo-eigyo-jimu-none" name="ryo-eigyo-jimu" value="none" checked><span class="ryo-opt__text"><span class="ryo-opt__name">頼まない</span></span></label>
+            <label class="ryo-opt" for="ryo-eigyo-jimu-set"><input type="radio" id="ryo-eigyo-jimu-set" name="ryo-eigyo-jimu" value="set"><span class="ryo-opt__text"><span class="ryo-opt__name">6つすべて</span></span></label>
+            <label class="ryo-opt" for="ryo-eigyo-jimu-pick"><input type="radio" id="ryo-eigyo-jimu-pick" name="ryo-eigyo-jimu" value="pick"><span class="ryo-opt__text"><span class="ryo-opt__name">1つずつ選ぶ</span></span></label>
+          </div>
+          <div class="ryo-menus" role="group" aria-label="うちの営業事務係のメニュー" hidden>
+              <label class="ryo-menu" for="ryo-eigyo-jimu-m1"><input type="checkbox" id="ryo-eigyo-jimu-m1" data-name="見積書" data-yen="10000"><span>見積書</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-eigyo-jimu-m2"><input type="checkbox" id="ryo-eigyo-jimu-m2" data-name="注文請書" data-yen="10000"><span>注文請書</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-eigyo-jimu-m3"><input type="checkbox" id="ryo-eigyo-jimu-m3" data-name="請求書" data-yen="20000"><span>請求書</span><span class="ryo-menu__yen">20,000円</span></label>
+              <label class="ryo-menu" for="ryo-eigyo-jimu-m4"><input type="checkbox" id="ryo-eigyo-jimu-m4" data-name="入金の記録と未入金の一覧" data-yen="20000"><span>入金の記録と未入金の一覧</span><span class="ryo-menu__yen">20,000円</span></label>
+              <label class="ryo-menu" for="ryo-eigyo-jimu-m5"><input type="checkbox" id="ryo-eigyo-jimu-m5" data-name="納品書・送付状" data-yen="10000"><span>納品書・送付状</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-eigyo-jimu-m6"><input type="checkbox" id="ryo-eigyo-jimu-m6" data-name="受注と在庫の一覧" data-yen="20000"><span>受注と在庫の一覧</span><span class="ryo-menu__yen">20,000円</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="ryo-kk k-saiyo" data-slug="saiyo" data-name="うちの採用係">
+          <legend class="ryo-kk__name"><span class="tag tag--near"><span class="tag__pre">うちの</span><span class="tag__name">採用係</span></span></legend>
+          <p class="ryo-kk__text">求人の原稿・採用ページの文・面接の連絡文など</p>
+          <div class="ryo-seg">
+            <label class="ryo-opt" for="ryo-saiyo-none"><input type="radio" id="ryo-saiyo-none" name="ryo-saiyo" value="none" checked><span class="ryo-opt__text"><span class="ryo-opt__name">頼まない</span></span></label>
+            <label class="ryo-opt" for="ryo-saiyo-set"><input type="radio" id="ryo-saiyo-set" name="ryo-saiyo" value="set"><span class="ryo-opt__text"><span class="ryo-opt__name">6つすべて</span></span></label>
+            <label class="ryo-opt" for="ryo-saiyo-pick"><input type="radio" id="ryo-saiyo-pick" name="ryo-saiyo" value="pick"><span class="ryo-opt__text"><span class="ryo-opt__name">1つずつ選ぶ</span></span></label>
+          </div>
+          <div class="ryo-menus" role="group" aria-label="うちの採用係のメニュー" hidden>
+              <label class="ryo-menu" for="ryo-saiyo-m1"><input type="checkbox" id="ryo-saiyo-m1" data-name="採用ページ" data-yen="10000" data-more><span>採用ページ</span><span class="ryo-menu__yen">10,000円〜</span></label>
+              <label class="ryo-menu" for="ryo-saiyo-m2"><input type="checkbox" id="ryo-saiyo-m2" data-name="求人の原稿" data-yen="10000"><span>求人の原稿</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-saiyo-m3"><input type="checkbox" id="ryo-saiyo-m3" data-name="面接の日程の連絡文" data-yen="10000"><span>面接の日程の連絡文</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-saiyo-m4"><input type="checkbox" id="ryo-saiyo-m4" data-name="応募の受付の一覧" data-yen="20000"><span>応募の受付の一覧</span><span class="ryo-menu__yen">20,000円</span></label>
+              <label class="ryo-menu" for="ryo-saiyo-m5"><input type="checkbox" id="ryo-saiyo-m5" data-name="社員インタビュー" data-yen="10000"><span>社員インタビュー</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-saiyo-m6"><input type="checkbox" id="ryo-saiyo-m6" data-name="入社までの案内文" data-yen="10000"><span>入社までの案内文</span><span class="ryo-menu__yen">10,000円</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="ryo-kk k-somu" data-slug="somu" data-name="うちの総務係">
+          <legend class="ryo-kk__name"><span class="tag tag--near"><span class="tag__pre">うちの</span><span class="tag__name">総務係</span></span></legend>
+          <p class="ryo-kk__text">お知らせ文・議事録・業務マニュアルなど</p>
+          <div class="ryo-seg">
+            <label class="ryo-opt" for="ryo-somu-none"><input type="radio" id="ryo-somu-none" name="ryo-somu" value="none" checked><span class="ryo-opt__text"><span class="ryo-opt__name">頼まない</span></span></label>
+            <label class="ryo-opt" for="ryo-somu-set"><input type="radio" id="ryo-somu-set" name="ryo-somu" value="set"><span class="ryo-opt__text"><span class="ryo-opt__name">6つすべて</span></span></label>
+            <label class="ryo-opt" for="ryo-somu-pick"><input type="radio" id="ryo-somu-pick" name="ryo-somu" value="pick"><span class="ryo-opt__text"><span class="ryo-opt__name">1つずつ選ぶ</span></span></label>
+          </div>
+          <div class="ryo-menus" role="group" aria-label="うちの総務係のメニュー" hidden>
+              <label class="ryo-menu" for="ryo-somu-m1"><input type="checkbox" id="ryo-somu-m1" data-name="議事録" data-yen="10000"><span>議事録</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-somu-m2"><input type="checkbox" id="ryo-somu-m2" data-name="お知らせ文" data-yen="10000"><span>お知らせ文</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-somu-m3"><input type="checkbox" id="ryo-somu-m3" data-name="業務マニュアル" data-yen="10000"><span>業務マニュアル</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-somu-m4"><input type="checkbox" id="ryo-somu-m4" data-name="備品の一覧と注文の目安" data-yen="20000"><span>備品の一覧と注文の目安</span><span class="ryo-menu__yen">20,000円</span></label>
+              <label class="ryo-menu" for="ryo-somu-m5"><input type="checkbox" id="ryo-somu-m5" data-name="行事・当番・予定の表" data-yen="10000"><span>行事・当番・予定の表</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-somu-m6"><input type="checkbox" id="ryo-somu-m6" data-name="入社・退社の準備リスト" data-yen="10000"><span>入社・退社の準備リスト</span><span class="ryo-menu__yen">10,000円</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="ryo-kk k-pasokon" data-slug="pasokon" data-name="うちのパソコン係">
+          <legend class="ryo-kk__name"><span class="tag tag--near"><span class="tag__pre">うちの</span><span class="tag__name">パソコン係</span></span></legend>
+          <p class="ryo-kk__text">アカウントの一覧・使い方の手引き・AIを使うときの決まりなど</p>
+          <div class="ryo-seg">
+            <label class="ryo-opt" for="ryo-pasokon-none"><input type="radio" id="ryo-pasokon-none" name="ryo-pasokon" value="none" checked><span class="ryo-opt__text"><span class="ryo-opt__name">頼まない</span></span></label>
+            <label class="ryo-opt" for="ryo-pasokon-set"><input type="radio" id="ryo-pasokon-set" name="ryo-pasokon" value="set"><span class="ryo-opt__text"><span class="ryo-opt__name">6つすべて</span></span></label>
+            <label class="ryo-opt" for="ryo-pasokon-pick"><input type="radio" id="ryo-pasokon-pick" name="ryo-pasokon" value="pick"><span class="ryo-opt__text"><span class="ryo-opt__name">1つずつ選ぶ</span></span></label>
+          </div>
+          <div class="ryo-menus" role="group" aria-label="うちのパソコン係のメニュー" hidden>
+              <label class="ryo-menu" for="ryo-pasokon-m1"><input type="checkbox" id="ryo-pasokon-m1" data-name="アカウントの一覧" data-yen="10000"><span>アカウントの一覧</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-pasokon-m2"><input type="checkbox" id="ryo-pasokon-m2" data-name="入社・退社の手順" data-yen="10000"><span>入社・退社の手順</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-pasokon-m3"><input type="checkbox" id="ryo-pasokon-m3" data-name="共有フォルダの整理" data-yen="20000"><span>共有フォルダの整理</span><span class="ryo-menu__yen">20,000円</span></label>
+              <label class="ryo-menu" for="ryo-pasokon-m4"><input type="checkbox" id="ryo-pasokon-m4" data-name="使い方の手引き" data-yen="10000"><span>使い方の手引き</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-pasokon-m5"><input type="checkbox" id="ryo-pasokon-m5" data-name="AIの使い始め" data-yen="10000"><span>AIの使い始め</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-pasokon-m6"><input type="checkbox" id="ryo-pasokon-m6" data-name="AIを使うときの決まり" data-yen="10000"><span>AIを使うときの決まり</span><span class="ryo-menu__yen">10,000円</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="ryo-kk k-koho" data-slug="koho" data-name="うちの広報係">
+          <legend class="ryo-kk__name"><span class="tag tag--near"><span class="tag__pre">うちの</span><span class="tag__name">広報係</span></span></legend>
+          <p class="ryo-kk__text">ホームページのお知らせ・SNSの文案・チラシの原稿など</p>
+          <div class="ryo-seg">
+            <label class="ryo-opt" for="ryo-koho-none"><input type="radio" id="ryo-koho-none" name="ryo-koho" value="none" checked><span class="ryo-opt__text"><span class="ryo-opt__name">頼まない</span></span></label>
+            <label class="ryo-opt" for="ryo-koho-set"><input type="radio" id="ryo-koho-set" name="ryo-koho" value="set"><span class="ryo-opt__text"><span class="ryo-opt__name">6つすべて</span></span></label>
+            <label class="ryo-opt" for="ryo-koho-pick"><input type="radio" id="ryo-koho-pick" name="ryo-koho" value="pick"><span class="ryo-opt__text"><span class="ryo-opt__name">1つずつ選ぶ</span></span></label>
+          </div>
+          <div class="ryo-menus" role="group" aria-label="うちの広報係のメニュー" hidden>
+              <label class="ryo-menu" for="ryo-koho-m1"><input type="checkbox" id="ryo-koho-m1" data-name="ホームページのお知らせ" data-yen="10000"><span>ホームページのお知らせ</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-koho-m2"><input type="checkbox" id="ryo-koho-m2" data-name="SNSの文案" data-yen="10000"><span>SNSの文案</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-koho-m3"><input type="checkbox" id="ryo-koho-m3" data-name="チラシの原稿" data-yen="10000"><span>チラシの原稿</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-koho-m4"><input type="checkbox" id="ryo-koho-m4" data-name="会社案内の文章" data-yen="10000"><span>会社案内の文章</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-koho-m5"><input type="checkbox" id="ryo-koho-m5" data-name="投稿の予定表" data-yen="10000"><span>投稿の予定表</span><span class="ryo-menu__yen">10,000円</span></label>
+              <label class="ryo-menu" for="ryo-koho-m6"><input type="checkbox" id="ryo-koho-m6" data-name="会社の言葉の決まり" data-yen="10000"><span>会社の言葉の決まり</span><span class="ryo-menu__yen">10,000円</span></label>
+          </div>
+        </fieldset>
+        </div>
+        <fieldset class="ryo-card" id="ryo-care">
+          <legend class="ryo-card__title">公開・お渡ししたあとの直し</legend>
+          <div class="ryo-list">
+            <label class="ryo-opt" for="ryo-care-no"><input type="radio" id="ryo-care-no" name="ryo-care" value="no" checked><span class="ryo-opt__text"><span class="ryo-opt__name">必要なときだけ頼む</span><span class="ryo-opt__yen">毎月0円</span><span class="ryo-opt__more">小さな直しは、1回5,000円（5か所まで）。ホームページは、公開した日から1年間は、月1回まで無料です。使い方のご質問は無料です。</span></span></label>
+            <label class="ryo-opt" for="ryo-care-yes"><input type="radio" id="ryo-care-yes" name="ryo-care" value="yes" disabled><span class="ryo-opt__text"><span class="ryo-opt__name">月々のお手入れも頼む</span><span class="ryo-opt__yen">月10,000円から</span><span class="ryo-opt__more">書式や決まりの小さな直しを月5か所まで、画面を見ながらのご相談を月1回30分まで、AIが変わったときの説明書の直しを含みます。</span></span></label>
+          </div>
+          <p class="ryo-card__note" id="ryo-care-note">月々のお手入れは、ホームページと、6つすべてを頼む係を合わせて、2つ以上のときに選べます。</p>
+        </fieldset>
+        <p class="ryo-bar" hidden><span class="ryo-bar__text"></span><a href="#ryo-out">内訳を見る</a></p>
+      </div>
+      <section class="ryo-out" id="ryo-out" aria-labelledby="ryo-out-title">
+        <h3 class="ryo-out__title" id="ryo-out-title">かかる金額（めやす）</h3>
+        <p class="ryo-out__empty">頼みたいものを選ぶと、ここに金額が出ます。</p>
+        <div class="ryo-out__body" hidden>
+          <div class="ryo-sum">
+            <h4 class="ryo-sum__name">作るときに1回だけ</h4>
+            <p class="ryo-sum__yen" id="ryo-once"></p>
+            <ul class="ryo-sum__list" id="ryo-items"></ul>
+            <div class="ryo-hint" id="ryo-hint"></div>
+          </div>
+          <div class="ryo-sum">
+            <h4 class="ryo-sum__name">毎月</h4>
+            <p class="ryo-sum__yen" id="ryo-month"></p>
+            <p class="ryo-sum__text" id="ryo-month-text"></p>
+          </div>
+          <div class="ryo-sum ryo-sum--other">
+            <h4 class="ryo-sum__name">このほかに、各社へ直接お支払いいただくもの</h4>
+            <p class="ryo-sum__text" id="ryo-other"></p>
+          </div>
+          <a class="button button--light ryo-out__go" href="../#contact">この内容で相談する（無料）</a>
+          <p class="ryo-out__note">選んだ内容が、お問い合わせフォームに入ります。金額はお見積もりでお知らせし、ご了承をいただいてから始めます。お支払いは、公開・お渡しのあとの銀行振込です。</p>
+        </div>
+        <p class="visually-hidden" role="status" id="ryo-say"></p>
+      </section>
+    </div>
+  </div>
+</section>
+<section class="sec" id="examples" aria-labelledby="examples-title">
+  <div class="sec__inner">
+    <h2 id="examples-title">よくある組み合わせ</h2>
+    <p class="sec__lead">毎月の費用は、月々のお手入れを頼まないかぎり、かかりません。</p>
+    <table class="out-table ryo-table">
+      <thead>
+        <tr><th scope="col">頼むもの</th><th class="num" scope="col">作るときに<br>1回だけ</th><th class="num" scope="col">毎月</th><th class="num" scope="col">お手入れも<br>頼むと、毎月</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">ホームページの作り変えだけ</th><td class="num">50,000円〜</td><td class="num">0円</td><td class="num"><span aria-hidden="true">－</span><span class="visually-hidden">選べません</span></td></tr>
+        <tr><th scope="row">ホームページを新しく作るだけ</th><td class="num">100,000円〜</td><td class="num">0円</td><td class="num"><span aria-hidden="true">－</span><span class="visually-hidden">選べません</span></td></tr>
+        <tr><th scope="row">メニュー1つだけ</th><td class="num"><span class="nw">10,000円か</span><span class="nw">20,000円</span></td><td class="num">0円</td><td class="num"><span aria-hidden="true">－</span><span class="visually-hidden">選べません</span></td></tr>
+        <tr><th scope="row">1つの係の、6つすべて</th><td class="num">50,000円</td><td class="num">0円</td><td class="num"><span aria-hidden="true">－</span><span class="visually-hidden">選べません</span></td></tr>
+        <tr><th scope="row">ホームページの作り変えと、1つの係</th><td class="num">90,000円〜</td><td class="num">0円</td><td class="num">10,000円</td></tr>
+        <tr><th scope="row">2つの係</th><td class="num">90,000円</td><td class="num">0円</td><td class="num">10,000円</td></tr>
+        <tr><th scope="row">ホームページの作り変えと、2つの係</th><td class="num">130,000円〜</td><td class="num">0円</td><td class="num">13,000円</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="sec sec--tint" id="rules" aria-labelledby="rules-title">
+  <div class="sec__inner">
+    <h2 id="rules-title">毎月かかるもの、かからないもの</h2>
+    <dl class="spec">
+      <div class="spec__row"><dt>毎月はかからないもの</dt><dd>ホームページと、お渡しした係の仕組み。料金は、作るときの1回だけです。そのあとも、そのままお使いいただけます。</dd></div>
+      <div class="spec__row"><dt>ご希望のときだけ、毎月かかるもの</dt><dd>月々のお手入れ。2つの係で月10,000円、3つ目からは、係が1つ増えるごとに月3,000円を足します（うちのWeb係も数えます）。やめるときは、前の月の末日までにお知らせください。</dd></div>
+      <div class="spec__row"><dt>各社へ直接お支払いいただくもの</dt><dd>ドメイン・メールなどの費用と、お使いのAIの利用料。金額は、各社とのご契約によります。当方は受け取らず、上乗せもしません。</dd></div>
+      <div class="spec__row"><dt>頼んだときだけかかるもの</dt><dd>小さな直し：1回5,000円（5か所まで）。うちのWeb係で作ったホームページは、公開した日から1年間は、月1回まで無料です。<br>ホームページのページの追加：1ページ10,000円〜</dd></div>
+      <div class="spec__row"><dt>先にメニューだけ頼んだとき</dt><dd>お渡しから3か月以内に、同じ係の6つすべてを頼むと、先に頼んだメニューの代金を差し引きます（6つすべての料金までです）。</dd></div>
+      <div class="spec__row"><dt>お支払い</dt><dd>公開・お渡しのあとの、銀行振込です。表示の金額のほかに、消費税をいただくことはありません。</dd></div>
+    </dl>
+    <p class="ryo-more">くわしい決まりは、<a href="../tokushoho/">特定商取引法に基づく表記</a>にあります。</p>
+    <div class="ask">
+      <p class="ask__text">どれを頼めばいいか迷うときは、困っていることをそのままお書きください。</p>
+      <a class="button button--light" href="../#contact">無料で相談する</a>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<!-- ===== 共通フッター（全ページ同じ） ===== -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__company">
+      <p class="site-footer__name">うちのWeb係</p>
+      <p class="site-footer__address">運営：鵺（NUE）｜中小企業のAI活用支援</p>
+    </div>
+    <ul class="site-footer__links">
+      <li><a href="../privacy/">プライバシーポリシー</a></li>
+      <li><a href="../tokushoho/">特定商取引法に基づく表記</a></li>
+      <li><a href="../accessibility/">ウェブアクセシビリティ方針</a></li>
+    </ul>
+    <p class="site-footer__copy"><span lang="en">Copyright ©</span> 2026 鵺 <span lang="en">All Rights Reserved.</span></p>
+  </div>
+</footer>
+<img class="visually-hidden" src="https://yojiumaji.goatcounter.com/count?p=/ryokin/" alt="" width="1" height="1">
+</body>
+</html>

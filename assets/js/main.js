@@ -495,6 +495,113 @@
     a.addEventListener("click", function () { document.getElementById("f-kk-" + a.getAttribute("data-kk")).checked = true; });
   });
 
+  /* ---------- 料金シミュレーター：選ぶと、作るときに1回だけかかる金額と、毎月かかる金額が出る（金額は、ページの data-… に書いてある） ---------- */
+  var RYO = "uchino-ryokin";
+  each(document.querySelectorAll(".ryo"), function (ryo) {
+    var id = function (n) { return document.getElementById("ryo-" + n); };
+    var list = function (sel, box) { return Array.prototype.slice.call((box || ryo).querySelectorAll(sel)); };
+    var num = function (n) { return Number(ryo.getAttribute("data-" + n)); };
+    var from = function (v, more) { return yen(v) + (more ? "〜" : ""); };
+    var add = function (box, tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = t; box.appendChild(e); return e; };
+    var kks = list(".ryo-kk"), bar = ryo.querySelector(".ryo-bar"), go = ryo.querySelector(".ryo-out__go"), care = id("care-yes"), last = null;
+    var way = function (box) { return box.querySelector(".ryo-seg input:checked").value; };
+
+    /* いま選んでいるものから、明細・合計・毎月を出す */
+    var count = function () {
+      var r = { items: [], once: 0, more: false, n: 0, month: 0, web: false, first: "", ticks: [], hints: [], empty: [] };
+      var put = function (name, v, more) { r.items.push([name, v, more]); r.once += v; r.more = r.more || more; };
+      var web = ryo.querySelector("#ryo-web input:checked");
+      if (web.value !== "none") { put(web.getAttribute("data-name"), Number(web.getAttribute("data-yen")), true); r.web = true; r.n = 1; }
+      var all_ = r.n + kks.filter(function (b) { return way(b) === "set"; }).length;   /* 6つすべてを頼む係と、ホームページの数。メニューだけの係は数えない */
+      kks.forEach(function (box) {
+        var name = box.getAttribute("data-name"), slug = box.getAttribute("data-slug"), menu = list(".ryo-menus input", box);
+        var on = menu.filter(function (b) { return b.checked; }), sum = 0, set = num(all_ ? "next" : "set");
+        if (way(box) === "none") return;
+        r.first = r.first || slug;
+        r.ticks.push([slug, (way(box) === "set" ? menu : on).map(function (b) { return b.getAttribute("data-name"); })]);
+        if (way(box) === "set") { put(name + "（6つすべて）", num(r.n++ ? "next" : "set"), false); return; }
+        if (!on.length) r.empty.push(name);
+        on.forEach(function (b) { var v = Number(b.getAttribute("data-yen")); sum += v; put(name + "：" + b.getAttribute("data-name"), v, b.hasAttribute("data-more")); });
+        if (sum >= set) r.hints.push([box, name + "は、" + (sum > set ? "6つすべてを頼むほうが安く、" + yen(set) + "です。" : "同じ" + yen(set) + "で、6つすべてを頼めます。")]);
+      });
+      r.care = r.n > 1 && care.checked;
+      r.month = r.care ? num("care") + num("care-add") * (r.n - 2) : 0;
+      return r;
+    };
+
+    var show = function () {
+      kks.forEach(function (box) { box.querySelector(".ryo-menus").hidden = way(box) !== "pick"; });
+      var r = count(), can = r.n > 1, any = r.items.length > 0;
+      care.disabled = !can;
+      if (!can && care.checked) id("care-no").checked = true;
+      care.parentNode.classList.toggle("is-off", !can);
+      care.parentNode.querySelector(".ryo-opt__yen").textContent = "月" + yen(num("care") + num("care-add") * Math.max(0, r.n - 2)) + (can ? "（" + r.n + "つの係）" : "から");
+      ryo.querySelector(".ryo-out__empty").hidden = any;
+      ryo.querySelector(".ryo-out__empty").textContent = r.empty.length ? "メニューを選ぶと、ここに金額が出ます。" : "頼みたいものを選ぶと、ここに金額が出ます。";
+      ryo.querySelector(".ryo-out__body").hidden = !any;
+      bar.hidden = !any;
+      id("once").textContent = from(r.once, r.more);
+      id("items").textContent = "";
+      r.items.forEach(function (x) { var li = add(id("items"), "li", "", ""); add(li, "span", "", x[0]); add(li, "span", "ryo-sum__each", from(x[1], x[2])); });
+      id("hint").textContent = "";
+      r.hints.forEach(function (h) {
+        add(id("hint"), "p", "", h[1]);
+        add(id("hint"), "button", "ryo-hint__do", "6つすべてに替える").addEventListener("click", function () {
+          var set = h[0].querySelector('.ryo-seg input[value="set"]');
+          set.checked = true;
+          show();
+          set.focus();
+        });
+      });
+      each(id("hint").querySelectorAll("button"), function (b) { b.type = "button"; });
+      id("month").textContent = yen(r.month);
+      id("month-text").textContent = r.care ? "月々のお手入れ（" + r.n + "つの係）。前の月の末日までにお知らせいただければ、次の月からやめられます。"
+        : "毎月の費用はかかりません。作ったものは、そのままお使いいただけます。";
+      id("other").textContent = (r.web ? "ドメイン・メールなどの費用" : "") + (r.web && r.first ? "と、" : "") + (r.first ? "お使いのAIの利用料" : "") + "。金額は、各社とのご契約によります。当方は受け取りません。";
+      bar.querySelector(".ryo-bar__text").textContent = "";
+      add(bar.querySelector(".ryo-bar__text"), "span", "", "1回だけ " + from(r.once, r.more));
+      add(bar.querySelector(".ryo-bar__text"), "span", "", "毎月 " + yen(r.month));
+      var say = any ? "作るときに1回だけ、" + yen(r.once) + (r.more ? "から" : "") + "。毎月、" + yen(r.month) + "。" : "";
+      if (last !== null && say !== last) id("say").textContent = say;   /* 開いたときは読み上げない */
+      last = say;
+      go.setAttribute("href", (r.web || !r.first ? "../" : "../" + r.first + "/") + "#contact");
+      return r;
+    };
+
+    /* 相談のフォームへ、選んだ内容を渡す（ブラウザの中だけ。渡したら消す） */
+    go.addEventListener("click", function () {
+      var r = count(), t = ["料金シミュレーターで選んだ内容"];
+      r.items.forEach(function (x) { t.push("・" + x[0] + "：" + from(x[1], x[2])); });
+      if (r.care) t.push("・月々のお手入れ（" + r.n + "つの係）：月" + yen(r.month));
+      t.push("作るときに1回だけ：" + from(r.once, r.more), "毎月：" + yen(r.month), "", "");
+      try { sessionStorage.setItem(RYO, JSON.stringify({ text: t.join("\n"), ticks: r.ticks })); } catch (e) { /* 使えない設定のときは渡さない */ }
+    });
+
+    /* 狭い画面：下に出る合計の帯に、キーボードで移った欄が隠れないようにする */
+    ryo.addEventListener("focusin", function (e) {
+      if (bar.hidden || bar.contains(e.target) || !e.target.matches("input:focus-visible")) return;
+      var over = e.target.closest("label").getBoundingClientRect().bottom - bar.getBoundingClientRect().top;
+      if (over > 0 && bar.offsetHeight) window.scrollBy(0, over + 16);
+    });
+    ryo.addEventListener("change", show);
+    window.addEventListener("pageshow", show);
+    document.querySelector(".ryo-nojs").hidden = true;
+    ryo.hidden = false;
+    show();
+  });
+  if (document.getElementById("contact-form")) {
+    try {
+      var chosen = JSON.parse(sessionStorage.getItem(RYO) || "null"), message = document.getElementById("f-message");
+      sessionStorage.removeItem(RYO);
+      if (chosen && !message.value) message.value = chosen.text;
+      each(chosen ? chosen.ticks : [], function (t) {
+        var with_ = document.getElementById("f-kk-" + t[0]);
+        if (with_) with_.checked = true;
+        else each(document.querySelectorAll('#contact-form [name^="メニュー："]'), function (b) { if (t[1].indexOf(b.name.replace("メニュー：", "")) >= 0) b.checked = true; });
+      });
+    } catch (e) { /* 使えない設定のときは、空のまま */ }
+  }
+
   /* ---------- お品書き：「相談に入れる」を押すと、フォームの同じメニューに印が付く ---------- */
   (function () {
     var adds = Array.prototype.slice.call(document.querySelectorAll(".dish__add"));

@@ -2329,7 +2329,7 @@ button.button {
 .care__who { display: inline-block; padding: 1px 10px; background: var(--k-main); color: var(--paper); font-size: 13px; font-weight: 700; border-radius: var(--radius-pill); }
 .care__head .care__price { margin-top: 10px; color: var(--k-main); font-weight: 700; }
 .care__price strong { font-size: 2rem; font-weight: 800; }
-.care__add { font-size: 14px; }
+.care__add, .care__count { font-size: 14px; }
 .care__body { padding: 26px 24px; }
 .care__body p { margin: 18px 0 0; line-height: 1.8; }
 .care .ticks li::before { border-color: var(--k-main); }

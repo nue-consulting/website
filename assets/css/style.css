@@ -2833,8 +2833,29 @@ button.button {
 @media print {
   .kk-body .ryo-bar { display: none; }
 }
+/* 料金シミュレーターと補助金のタブ：係のタブと同じ名札の形。狭い画面では係の列のすぐ下に出して、横に送らなくても見えるようにする */
+.tabs__pages { display: flex; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); border-top: 1px solid rgb(var(--c-white-rgb) / .14); list-style: none; }
+.tabs__pages .tabs__item { flex: 0 0 auto; }
+.tabs__pages .tabs__link { min-height: 56px; padding: 6px 20px; }
+@media (max-width: 959.98px) {
+  .tabs__pages { padding: 0; }
+  .tabs__pages .tabs__item { flex: 1 0 auto; }
+  .tabs__pages .tabs__link { min-height: 54px; padding: 6px 8px; }
+}
+@media (min-width: 1200px) {
+  /* 係の9つと同じ1列に、右の端へ並べる */
+  .tabs__row { display: flex; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; }
+  .tabs__row .tabs__list { flex: 9 1 auto; min-width: 0; margin: 0; padding: 0 0 0 var(--gutter); }
+  .tabs__row .tabs__link, .tabs__row .tabs__soon { padding-inline: 5px; }
+  .tabs__pages { flex: 2 0 auto; margin: 0 0 0 10px; padding: 0 var(--gutter) 0 0; border-top: 0; }
+  .tabs__pages .tabs__item { flex: 1 0 auto; }
+  .tabs__pages .tabs__link .tag { font-size: 14px; }
+}
 /* ---------- 補助金の案内（/hojokin/） ---------- */
 .page-hojokin .page-title .nw { display: inline-block; }
+.page-hojokin .page-hero__lead a { color: inherit; }
+.page-hojokin #jizokuka-title .nw { display: inline-block; }
+.kk-body .hj-sub { margin: 36px 0 12px; font-size: 1.2rem; }
 .kk-body .hj-answer { margin: 0 0 10px; color: var(--k-main); font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 800; line-height: 1.5; }
 .kk .hj-ai .feature { display: flex; flex-direction: column; color: var(--ink); }
 .kk-body .hj-ai .feature__title { color: var(--ink); }

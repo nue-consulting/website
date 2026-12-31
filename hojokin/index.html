@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.nue-consulting.com 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U=' 'sha256-F5KLBaZ2o/7K+NiLPH9sYAgKS5v1W6GIOlRsIuiCIig='; style-src 'self' https://www.nue-consulting.com; img-src 'self' data: https://www.nue-consulting.com https://yojiumaji.goatcounter.com; frame-src 'none'; base-uri 'self'; form-action 'self' https://ssgform.com">
 <title>AX実装・デジタル化投資補助金について - うちのWeb係</title>
-<meta name="description" content="国の2027年度の予算案に入った「AX実装・デジタル化投資補助金」について、いま分かっていることと、申請の準備にAIを使う方法をまとめました。申し込みの日にちと、くわしい条件は、まだ発表されていません。">
+<meta name="description" content="国の2027年度の予算案に入った「AX実装・デジタル化投資補助金」について、いま分かっていることと、申請の準備にAIを使う方法をまとめました。申し込みの日にちと、くわしい条件は、まだ発表されていません。小さな会社向けの「小規模事業者持続化補助金」の案内もあります。">
 <link rel="canonical" href="https://www.nue-consulting.com/hojokin/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="うちのWeb係">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="AX実装・デジタル化投資補助金について">
 <meta property="og:url" content="https://www.nue-consulting.com/hojokin/">
-<meta property="og:description" content="国の2027年度の予算案に入った「AX実装・デジタル化投資補助金」について、いま分かっていることと、申請の準備にAIを使う方法をまとめました。申し込みの日にちと、くわしい条件は、まだ発表されていません。">
+<meta property="og:description" content="国の2027年度の予算案に入った「AX実装・デジタル化投資補助金」について、いま分かっていることと、申請の準備にAIを使う方法をまとめました。申し込みの日にちと、くわしい条件は、まだ発表されていません。小さな会社向けの「小規模事業者持続化補助金」の案内もあります。">
 <meta property="og:image" content="https://www.nue-consulting.com/assets/img/common/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,9 +43,10 @@
     </nav>
   </div>
 </header>
-<nav class="tabs" aria-label="係の一覧">
+<nav class="tabs" aria-label="係と案内の一覧">
+  <div class="tabs__row">
   <ul class="tabs__list">
-    <li class="tabs__item k-web"><a class="tabs__link" href="../" aria-current="true"><span class="tag"><span class="tag__name">Web係</span></span></a></li>
+    <li class="tabs__item k-web"><a class="tabs__link" href="../"><span class="tag"><span class="tag__name">Web係</span></span></a></li>
     <li class="tabs__item k-eigyo-jimu"><a class="tabs__link" href="../eigyo-jimu/"><span class="tag"><span class="tag__name">営業事務係</span></span></a></li>
     <li class="tabs__item k-saiyo"><a class="tabs__link" href="../saiyo/"><span class="tag"><span class="tag__name">採用係</span></span></a></li>
     <li class="tabs__item"><span class="tabs__soon"><span class="tabs__name">契約係</span> <span class="tabs__state" lang="en">Coming soon</span></span></li>
@@ -55,6 +56,11 @@
     <li class="tabs__item k-pasokon"><a class="tabs__link" href="../pasokon/"><span class="tag"><span class="tag__name">パソコン係</span></span></a></li>
     <li class="tabs__item k-koho"><a class="tabs__link" href="../koho/"><span class="tag"><span class="tag__name">広報係</span></span></a></li>
   </ul>
+  <ul class="tabs__pages">
+    <li class="tabs__item k-web"><a class="tabs__link" href="../ryokin/"><span class="tag"><span class="tag__name">料金シミュレーター</span></span></a></li>
+    <li class="tabs__item k-web"><a class="tabs__link" href="./" aria-current="true"><span class="tag"><span class="tag__name">補助金</span></span></a></li>
+  </ul>
+  </div>
 </nav>
 <!-- ===== 共通ここまで ===== -->
 <main class="site-main" id="main">
@@ -62,7 +68,7 @@
 <div class="page-hero">
   <div class="page-hero__inner">
     <h1 class="page-title"><span class="nw">AX実装・</span><span class="nw">デジタル化投資補助金</span><span class="nw">について</span></h1>
-    <p class="page-hero__lead">中小企業のAIの活用やデジタル化を、国が後押しする補助金です。いま分かっていることと、いまからできる準備をまとめました。</p>
+    <p class="page-hero__lead">中小企業のAIの活用やデジタル化を、国が後押しする補助金です。いま分かっていることと、いまからできる準備をまとめました。小さな会社向けの「<a href="#jizokuka">小規模事業者持続化補助金</a>」の案内もあります。</p>
   </div>
 </div>
 <!-- ===== 見出し帯ここまで ===== -->
@@ -90,6 +96,28 @@
       <li>新しい補助金でも同じ決まりになるかは、まだ発表されていません。</li>
       <li>料金は、補助金が無いものとしてお考えください。</li>
       <li>公募要領が出たら、対象になるかを確かめて、このページに書きます。</li>
+    </ul>
+  </div>
+</section>
+<section class="sec sec--tint" id="jizokuka" aria-labelledby="jizokuka-title">
+  <div class="sec__inner">
+    <h2 id="jizokuka-title"><span class="nw">もう1つの補助金：</span><span class="nw">小規模事業者</span><span class="nw">持続化補助金</span></h2>
+    <p class="sec__lead">従業員の少ない会社やお店が、お客様を増やす取り組みなどに使う、国の補助金です。2026年12月31日に確かめた内容です。</p>
+    <dl class="spec">
+      <div class="spec__row"><dt>対象の会社</dt><dd>常時使用する従業員が、商業・サービス業（宿泊業・娯楽業を除く）は5人以下、宿泊業・娯楽業と製造業などは20人以下の、会社や個人事業主などです。医療法人や一般社団法人など、対象にならないものもあります。</dd></div>
+      <div class="spec__row"><dt>補助される金額</dt><dd>対象になる費用の3分の2以内で、上限は50万円です（要件を満たすと、上限などが上がる特例があります）。補助金は後払いなので、費用はいったん御社がすべて支払います。</dd></div>
+      <div class="spec__row"><dt>ホームページの費用</dt><dd>「ウェブサイト関連費」が、対象の費用の1つです。この費用で申請できる補助金は30万円までで、ウェブサイト関連費だけでは申し込めません。チラシなどの「広報費」といった、ほかの対象の費用と一緒に申し込みます。</dd></div>
+      <div class="spec__row"><dt>申し込みに要るもの</dt><dd>御社で立てた経営の計画、「GビズIDプライム」、地域の商工会・商工会議所が出す「事業支援計画書」などです。</dd></div>
+      <div class="spec__row"><dt>申し込みの時期</dt><dd>第20回は、2026年12月15日に締め切られました。次の回の日にちは、まだ発表されていません。</dd></div>
+    </dl>
+    <p class="ryo-more">上の条件は、第20回の公募要領のものです。次の回では、変わることがあります。元の資料は、<a href="https://official.jizokukanb.com/shinsei" target="_blank" rel="noopener">商工会地区の事務局</a>と、<a href="https://r6.jizokukahojokin.info/" target="_blank" rel="noopener">商工会議所地区の事務局</a>のページにあります。申し込む前に、必ず最新の公募要領を確かめてください。</p>
+    <h3 class="hj-sub">申し込む前に知っておいていただきたいこと</h3>
+    <ul>
+      <li>うちのWeb係に頼む費用が対象になるかは、御社の計画と審査で決まります。当方がお約束することはできません。</li>
+      <li>計画は、御社で考えて立ててください。御社で考えていないことが分かると、不採択や、補助金の取り消しになります。AIに下書きを手伝わせるときも、中身は御社で決めてください。</li>
+      <li>商工会・商工会議所のほかから助言を受けたときは、無料でも、申請のときに相手と金額を書く決まりです。</li>
+      <li>「交付決定」（補助金を出すという知らせ）の前に契約や発注をした費用は、対象になりません。補助金を使いたいときは、ご依頼の前にお知らせください。</li>
+      <li>料金は、補助金が無いものとしてお考えください。</li>
     </ul>
   </div>
 </section>

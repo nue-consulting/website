@@ -184,7 +184,7 @@ def normalize_shared(block, prefix):
     """相対パスの深さと「現在のページ」の印を取り除き、全ページで比べられる形にする"""
     if prefix:
         block = block.replace('="' + prefix, '="')
-    block = re.sub(r' aria-current="page"', "", block)
+    block = re.sub(r' aria-current="(?:page|true)"', "", block)
     block = re.sub(r"\s?\bis-(?:current|parent)\b", "", block)
     block = re.sub(r' class=""', "", block)
     block = block.replace('href="./"', 'href=""')
@@ -343,6 +343,7 @@ inline_hashes = set()
 
 # ---------- 3. ページごとの確認 ----------
 shared = {}
+all_tabs = {}
 REDIRECTS = set()      # 転送用のページ（sitemap.xml に載せない）
 placeholder_marks = {}  # ファイル → 【要入力】の数
 placeholder_imgs = {}   # ファイル → 仮画像（placeholder-…）を使っている数
@@ -607,7 +608,16 @@ for page in ALL_PAGES:
             if lack:
                 problems.append(f"{r}: フッターに、トップのフッターにあるリンクがない: {names(sorted(lack))}")
             continue
-        shared.setdefault(name, {}).setdefault(normalize_shared(block, "" if is404 else prefix), []).append(r)
+        own = '<a class="tabs__link" href="./"', f'<a class="tabs__link" href="{prefix}{me}"'   # 自分のタブは ./ でもよい
+        shared.setdefault(name, {}).setdefault(normalize_shared(block if is404 or not me else block.replace(*own), "" if is404 else prefix), []).append(r)
+
+    # サービスのタブ（nav.tabs の a.tabs__link。使うサイトだけ）：どのページも同じ並びで、「いま見ている」印は、自分のタブ（無ければトップのタブ）の1つだけ
+    service_tabs = re.findall(r'<a class="tabs__link" href="([^"]*)"( aria-current="true")?>(.*?)</a>', blocks["ヘッダー・グローバルナビ"], re.S)
+    row = [site_path(r, h) for h, a, t in service_tabs]
+    all_tabs.setdefault(tuple((p, re.sub(r"<[^>]+>", "", t)) for p, (h, a, t) in zip(row, service_tabs)), []).append(r)
+    now, want_now = [p for p, (h, a, t) in zip(row, service_tabs) if a], [me if me in row else ""] if row else []
+    if now != want_now:
+        problems.append(f"{r}: サービスのタブの「いま見ている」印（a.tabs__link の aria-current=\"true\"）を {names(want_now)} にする（いま: {names(now)}）")
 
     # ページごとに変わる部分：グローバルナビの現在位置・タブ・パンくず
     hdr = blocks["ヘッダー・グローバルナビ"]
@@ -648,6 +658,9 @@ for page in ALL_PAGES:
     elif bc:
         problems.append(f"{r}: パンくず（breadcrumb）は子ページだけに付ける")
 
+if len(all_tabs) > 1:
+    most = max(all_tabs.values(), key=len)
+    problems.append(f"サービスのタブ（a.tabs__link）の並びか名前が、ほかのページと違う: {', '.join(r for v in all_tabs.values() if v is not most for r in v)}")
 for name, variants in shared.items():
     if len(variants) > 1:
         groups = sorted(variants.values(), key=len, reverse=True)
